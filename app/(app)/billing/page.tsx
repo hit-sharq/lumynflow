@@ -1,0 +1,78 @@
+'use client'
+
+import { useState } from 'react'
+import Link from 'next/link'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { ANNUAL_FREE_MONTHS, PRICING_PLANS, annualPriceKes, formatKes, type BillingCycle } from '@/lib/pricing'
+
+export default function BillingPage() {
+  const [cycle, setCycle] = useState<BillingCycle>('monthly')
+
+  return (
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">Billing</h1>
+        <p className="text-sm text-muted-foreground">Choose the plan that fits your team.</p>
+      </div>
+
+      <div className="flex justify-center">
+        <div className="flex rounded-lg border border-border bg-card p-1">
+          {(['monthly', 'annual'] as BillingCycle[]).map((option) => (
+            <button
+              key={option}
+              onClick={() => setCycle(option)}
+              className={
+                option === cycle
+                  ? 'rounded-md bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground'
+                  : 'rounded-md px-4 py-1.5 text-sm font-medium hover:bg-muted'
+              }
+            >
+              {option === 'monthly' ? 'Monthly' : 'Annual'}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {PRICING_PLANS.map((plan) => {
+          const monthly = plan.monthlyPriceKes
+          const price =
+            monthly === null ? 'Custom' : cycle === 'monthly' ? formatKes(monthly) : formatKes(annualPriceKes(monthly))
+          return (
+            <Card key={plan.id} className={plan.recommended ? 'border-brand' : undefined}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  {plan.name}
+                  {plan.recommended && <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-medium text-brand-foreground">Recommended</span>}
+                </CardTitle>
+                <p className="text-sm text-muted-foreground">{plan.summary}</p>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1">
+                  <p className="text-3xl font-semibold">{price}</p>
+                  <p className="text-xs text-muted-foreground">{cycle === 'monthly' ? 'per month' : `${ANNUAL_FREE_MONTHS} months free`}</p>
+                </div>
+                <ul className="flex flex-col gap-2 text-sm">
+                  <li>Workflows: {plan.limits.workflows}</li>
+                  <li>Executions / month: {plan.limits.executionsPerMonth}</li>
+                  <li>Team members: {plan.limits.teamMembers}</li>
+                </ul>
+                <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
+                  {plan.features.map((feature) => (
+                    <li key={feature}>• {feature}</li>
+                  ))}
+                </ul>
+                <Link href={plan.ctaHref}>
+                  <Button variant={plan.recommended ? 'default' : 'outline'} className="w-full">
+                    {plan.ctaLabel}
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

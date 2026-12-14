@@ -1,0 +1,209 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WorkflowStatus {
+  draft
+  active
+  paused
+  archived
+}
+
+enum StepType {
+  trigger
+  action
+  condition
+  approval
+}
+
+enum TaskStatus {
+  todo
+  in_progress
+  review
+  done
+}
+
+enum Priority {
+  low
+  medium
+  high
+  urgent
+}
+
+enum Role {
+  owner
+  admin
+  member
+  viewer
+}
+
+enum SubmissionStatus {
+  new
+  in_review
+  approved
+  rejected
+}
+
+enum CustomerStatus {
+  lead
+  active
+  churned
+}
+
+enum FieldType {
+  text
+  dropdown
+  date
+  checkbox
+  file
+}
+
+model Workspace {
+  id       String @id
+  name     String
+  slug     String
+  timezone String
+  plan     String
+}
+
+model Member {
+  id     String @id
+  name   String
+  email  String @unique
+  title  String
+  role   Role
+  status String @default("active")
+}
+
+model Workflow {
+  id                 String   @id
+  name               String
+  description        String
+  status             WorkflowStatus
+  ownerId            String
+  updatedAt          DateTime
+  executions         Int      @default(0)
+  completionRate     Int      @default(0)
+  avgCompletionHours Int      @default(0)
+  steps            WorkflowStep[]
+  history          WorkflowExecution[]
+}
+
+model WorkflowStep {
+  id         String  @id
+  type       StepType
+  title      String
+  description String
+  assigneeId String?
+  workflow   Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  workflowId String
+}
+
+model WorkflowExecution {
+  id            String   @id
+  subject       String
+  startedAt     DateTime
+  durationHours Int?
+  outcome       String
+  workflow      Workflow? @relation(fields: [workflowId], references: [id], onDelete: SetNull)
+  workflowId    String?
+}
+
+model Task {
+  id          String @id
+  title       String
+  description String
+  assigneeId  String
+  priority    Priority
+  status      TaskStatus
+  dueDate     DateTime
+  workflowId  String?
+  comments    TaskComment[]
+  activity    TaskActivity[]
+}
+
+model TaskComment {
+  id        String @id
+  body      String
+  createdAt DateTime
+  authorId  String
+  task      Task? @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  taskId    String?
+}
+
+model TaskActivity {
+  id   String @id
+  text String
+  time String
+  task Task? @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  taskId String?
+}
+
+model Form {
+  id          String @id
+  name        String
+  description String
+  slug        String
+  status      String @default("open")
+  createdAt   DateTime
+  fields      FormField[]
+}
+
+model FormField {
+  id     String @id
+  label  String
+  type   FieldType
+  required Boolean
+  options String[]
+  form   Form? @relation(fields: [formId], references: [id], onDelete: SetNull)
+  formId String?
+}
+
+model Submission {
+  id             String   @id
+  formId         String
+  submitterName  String
+  submitterEmail String
+  submittedAt    DateTime
+  status         SubmissionStatus
+  answers        Json
+}
+
+model Customer {
+  id          String @id
+  name        String
+  company     String
+  email       String
+  status      CustomerStatus
+  annualValue Int
+  lastContact DateTime
+  ownerId     String
+}
+
+model Integration {
+  id        String @id
+  name      String
+  category  String
+  description String
+  connected Boolean  @default(false)
+  available Boolean  @default(true)
+}
+
+model Notification {
+  id   String @id
+  text String
+  time String
+  read Boolean @default(false)
+}
+
+model ActivityEvent {
+  id   String @id
+  text String
+  time String
+  actorId String
+}

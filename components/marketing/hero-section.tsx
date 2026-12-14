@@ -1,0 +1,103 @@
+import Image from 'next/image'
+import { CalendarDays } from 'lucide-react'
+import { PillLink } from '@/components/marketing/pill-link'
+
+const RUN_BARS = [38, 62, 46, 78, 55, 90, 68]
+const HIGHLIGHTED_BAR_INDEX = 5
+const RING_RADIUS = 46
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
+const STEPS_COMPLETE = 14
+const STEPS_TOTAL = 20
+
+export function HeroSection() {
+  const ringOffset = RING_CIRCUMFERENCE * (1 - STEPS_COMPLETE / STEPS_TOTAL)
+
+  return (
+    <section
+      aria-labelledby="hero-heading"
+      className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:pb-28"
+    >
+      <div className="flex flex-col items-start gap-6">
+        <h1
+          id="hero-heading"
+          className="text-balance text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl"
+        >
+          Automate your workflows and scale delivery
+        </h1>
+        <p className="max-w-md text-pretty text-lg leading-relaxed text-white/75">
+          Lumyn Flow connects approvals, tasks and operations in one workspace, so work keeps moving without manual follow-up.
+        </p>
+        <PillLink href="/sign-up">Get started</PillLink>
+        <p className="text-sm text-white/65">Free plan includes 2 workflows and 50 executions each month.</p>
+      </div>
+
+      <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
+          <Image
+            src="/images/hero-laptop.png"
+            alt="A team member working on a laptop at a bright desk"
+            fill
+            priority
+            sizes="(min-width: 1024px) 40vw, 90vw"
+            className="object-cover"
+          />
+        </div>
+
+        <div className="absolute right-0 top-8 w-56 rounded-2xl bg-card p-4 text-card-foreground shadow-xl sm:w-64">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold">Workflow runs</p>
+            <p className="text-sm text-muted-foreground">This week</p>
+          </div>
+          <div className="mt-4 flex h-28 items-end gap-2">
+            {RUN_BARS.map((height, index) => (
+              <span
+                key={index}
+                aria-hidden
+                className={`flex-1 rounded-sm ${index === HIGHLIGHTED_BAR_INDEX ? 'bg-chart-1' : 'bg-chart-3/60'}`}
+                style={{ height: `${height}%` }}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="absolute -left-4 top-1/2 hidden w-28 flex-col items-center gap-1 rounded-2xl bg-card/95 px-3 py-4 text-center text-card-foreground shadow-xl backdrop-blur sm:flex">
+          <CalendarDays aria-hidden className="size-4 text-chart-1" />
+          <p className="text-3xl font-semibold leading-none">23</p>
+          <p className="text-sm uppercase tracking-widest text-muted-foreground">Jun</p>
+          <p className="mt-1 text-sm font-medium">4 approvals due</p>
+        </div>
+
+        <div className="absolute -bottom-6 right-4 hidden w-44 rounded-2xl bg-foreground p-4 text-background shadow-xl sm:block">
+          <p className="text-sm font-semibold">Steps complete</p>
+          <div className="relative mx-auto mt-3 size-28">
+            <svg viewBox="0 0 120 120" aria-hidden className="size-full -rotate-90">
+              <circle
+                cx="60"
+                cy="60"
+                r={RING_RADIUS}
+                fill="none"
+                strokeWidth="10"
+                className="stroke-background/15"
+              />
+              <circle
+                cx="60"
+                cy="60"
+                r={RING_RADIUS}
+                fill="none"
+                strokeWidth="10"
+                strokeLinecap="round"
+                strokeDasharray={RING_CIRCUMFERENCE}
+                strokeDashoffset={ringOffset}
+                className="stroke-chart-3"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <p className="text-xl font-semibold">{STEPS_COMPLETE}</p>
+              <p className="text-sm text-background/70">of {STEPS_TOTAL}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
