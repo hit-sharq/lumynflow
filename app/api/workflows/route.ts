@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
+import { withApiHandler, jsonError } from '@/lib/api-handler'
 
 type StepItem = {
   id: string
@@ -31,19 +32,28 @@ type WorkflowItem = {
   history?: ExecutionItem[]
 }
 
-export async function GET() {
+export const GET = withApiHandler(async () => {
   const workflows = await prisma.workflow.findMany({
     include: { steps: true, history: true },
   })
   return NextResponse.json(workflows)
-}
+})
 
-export async function PUT(request: Request) {
-  const body = await request.json()
-  const items: WorkflowItem[] = body.items ?? []
+export const PUT = withApiHandler(async (request: Request) => {
+  let body: { items?: WorkflowItem[] }
+  try {
+    body = await request.json()
+  } catch {
+    return jsonError('Invalid JSON body', 400)
+  }
+
+  const items = body.items ?? []
+  if (!Array.isArray(items)) return jsonError('Expected an items array', 400)
+
   await prisma.workflowExecution.deleteMany()
   await prisma.workflowStep.deleteMany()
   await prisma.workflow.deleteMany()
+
   const workflows = items.map((w) => ({
     id: w.id,
     name: w.name,
@@ -56,29 +66,36 @@ export async function PUT(request: Request) {
     avgCompletionHours: w.avgCompletionHours ?? 0,
   }))
   if (workflows.length > 0) {
-    await prisma.workflow.createMany({ data: workflows as any[] })
+    await prisma.workflow.createMany({ data: workflows as any })
   }
-  const steps = items.flatMap((w) => (w.steps ?? []).map((s) => ({
-    id: s.id,
-    type: s.type,
-    title: s.title,
-    description: s.description,
-    assigneeId: s.assigneeId ?? null,
-    workflowId: w.id,
-  })))
+
+  const steps = items.flatMap((w) =>
+    (w.steps ?? []).map((s) => ({
+      id: s.id,
+      type: s.type,
+      title: s.title,
+      description: s.description,
+      assigneeId: s.assigneeId ?? null,
+      workflowId: w.id,
+    })),
+  )
   if (steps.length > 0) {
-    await prisma.workflowStep.createMany({ data: steps as any[] })
+    await prisma.workflowStep.createMany({ data: steps as any })
   }
-  const executions = items.flatMap((w) => (w.history ?? []).map((h) => ({
-    id: h.id,
-    subject: h.subject,
-    startedAt: new Date(h.startedAt),
-    durationHours: h.durationHours ?? null,
-    outcome: h.outcome,
-    workflowId: w.id,
-  })))
+
+  const executions = items.flatMap((w) =>
+    (w.history ?? []).map((h) => ({
+      id: h.id,
+      subject: h.subject,
+      startedAt: new Date(h.startedAt),
+      durationHours: h.durationHours ?? null,
+      outcome: h.outcome,
+      workflowId: w.id,
+    })),
+  )
   if (executions.length > 0) {
-    await prisma.workflowExecution.createMany({ data: executions as any[] })
+    await prisma.workflowExecution.createMany({ data: executions as any })
   }
+
   return NextResponse.json({ ok: true })
-}
+})

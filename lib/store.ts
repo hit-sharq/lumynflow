@@ -53,11 +53,15 @@ async function fetchCollection<T>(entity: string): Promise<T[]> {
 }
 
 async function persistCollection<T>(entity: string, items: T[]): Promise<void> {
-  await fetch(`/api/${entity}`, {
+  const res = await fetch(`/api/${entity}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ items }),
   })
+  if (!res.ok) {
+    const message = await res.text().catch(() => '')
+    throw new Error(`Failed to save ${entity} (${res.status})${message ? `: ${message.slice(0, 200)}` : ''}`)
+  }
 }
 
 function useCollection<T>(key: string, entity: string) {
@@ -69,8 +73,13 @@ function useCollection<T>(key: string, entity: string) {
     (recipe: (current: T[]) => T[]) => {
       const current = data ?? []
       const next = recipe(current)
-      void persistCollection(entity, next)
       mutate(next, { revalidate: false })
+      persistCollection(entity, next).catch((error) => {
+        console.error('[store]', entity, error)
+        // Roll back the optimistic update so the UI matches persisted data.
+        mutate(current, { revalidate: false })
+        throw error
+      })
     },
     [data, entity, mutate],
   )

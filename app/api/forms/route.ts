@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
+import { withApiHandler, jsonError } from '@/lib/api-handler'
 
 type FieldItem = {
   id: string
@@ -19,18 +20,27 @@ type FormItem = {
   fields?: FieldItem[]
 }
 
-export async function GET() {
+export const GET = withApiHandler(async () => {
   const forms = await prisma.form.findMany({
     include: { fields: true },
   })
   return NextResponse.json(forms)
-}
+})
 
-export async function PUT(request: Request) {
-  const body = await request.json()
-  const items: FormItem[] = body.items ?? []
+export const PUT = withApiHandler(async (request: Request) => {
+  let body: { items?: FormItem[] }
+  try {
+    body = await request.json()
+  } catch {
+    return jsonError('Invalid JSON body', 400)
+  }
+
+  const items = body.items ?? []
+  if (!Array.isArray(items)) return jsonError('Expected an items array', 400)
+
   await prisma.formField.deleteMany()
   await prisma.form.deleteMany()
+
   const forms = items.map((f) => ({
     id: f.id,
     name: f.name,
@@ -40,18 +50,22 @@ export async function PUT(request: Request) {
     createdAt: new Date(f.createdAt),
   }))
   if (forms.length > 0) {
-    await prisma.form.createMany({ data: forms as any[] })
+    await prisma.form.createMany({ data: forms as any })
   }
-  const fields = items.flatMap((f) => (f.fields ?? []).map((fl) => ({
-    id: fl.id,
-    label: fl.label,
-    type: fl.type,
-    required: fl.required,
-    options: fl.options ?? [],
-    formId: f.id,
-  })))
+
+  const fields = items.flatMap((f) =>
+    (f.fields ?? []).map((fl) => ({
+      id: fl.id,
+      label: fl.label,
+      type: fl.type,
+      required: fl.required,
+      options: fl.options ?? [],
+      formId: f.id,
+    })),
+  )
   if (fields.length > 0) {
-    await prisma.formField.createMany({ data: fields as any[] })
+    await prisma.formField.createMany({ data: fields as any })
   }
+
   return NextResponse.json({ ok: true })
-}
+})
