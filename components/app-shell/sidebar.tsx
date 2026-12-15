@@ -1,10 +1,9 @@
 'use client'
 
-import { PanelLeftClose, PanelLeftOpen, Zap } from 'lucide-react'
+import { PanelLeftClose, PanelLeftOpen, Sparkles, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import { UpgradePrompt } from '@/components/shared/upgrade-prompt'
 import { useTasks } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { isNavItemActive, NAV_SECTIONS, type NavBadge } from './nav-config'
@@ -27,16 +26,24 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: Si
 
   return (
     <div className="flex h-full flex-col">
-      <div className={cn('flex shrink-0 items-center gap-3 px-4 pt-5 pb-4', collapsed && 'justify-center px-0')}>
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground">
-          <Zap className="size-4" aria-hidden />
-        </span>
-        {!collapsed && (
-          <div className="flex min-w-0 flex-col">
-            <span className="text-[15px] font-semibold tracking-tight">Lumyn Flow</span>
-            <span className="text-xs leading-snug text-sidebar-foreground/55">Automate. Organise. Grow.</span>
-          </div>
+      <div
+        className={cn(
+          'flex shrink-0 items-center gap-3 px-4 pt-5 pb-4',
+          collapsed && 'flex-col px-2 pt-6',
         )}
+      >
+        <div className={cn('flex min-w-0 items-center gap-3', collapsed && 'justify-center')}>
+          <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand to-chart-3 text-brand-foreground shadow-lg shadow-brand/25">
+            <Zap className="size-4" aria-hidden />
+            <span aria-hidden className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-sidebar bg-success" />
+          </span>
+          {!collapsed && (
+            <div className="flex min-w-0 flex-col">
+              <span className="text-[15px] font-semibold tracking-tight">Lumyn Flow</span>
+              <span className="text-xs leading-snug text-sidebar-foreground/50">Automate. Organise. Grow.</span>
+            </div>
+          )}
+        </div>
         {onToggleCollapsed && (
           <Button
             variant="ghost"
@@ -63,7 +70,9 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: Si
             {collapsed ? (
               <div className="mx-auto mb-2 h-px w-6 bg-sidebar-border" aria-hidden />
             ) : (
-              <p className="px-2.5 pb-1.5 text-xs font-medium text-sidebar-foreground/50">{section.label}</p>
+              <p className="px-2.5 pb-1.5 text-[11px] font-semibold tracking-wider text-sidebar-foreground/40 uppercase">
+                {section.label}
+              </p>
             )}
             <ul className="flex flex-col gap-0.5">
               {section.items.map((item) => {
@@ -78,19 +87,31 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: Si
                       aria-label={collapsed ? item.label : undefined}
                       title={collapsed ? item.label : undefined}
                       className={cn(
-                        'flex h-9 items-center gap-3 rounded-lg px-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring',
+                        'group relative flex h-9 items-center gap-3 rounded-lg px-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring',
                         active
                           ? 'bg-sidebar-primary text-sidebar-primary-foreground shadow-sm'
                           : 'text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
                         collapsed && 'justify-center px-0',
                       )}
                     >
-                      <Icon className="size-4 shrink-0" aria-hidden />
+                      {active && !collapsed && (
+                        <span
+                          aria-hidden
+                          className="absolute -left-3 size-1 rounded-full bg-brand"
+                        />
+                      )}
+                      <Icon
+                        className={cn(
+                          'size-4 shrink-0 transition-transform group-hover:scale-105',
+                          active ? 'text-sidebar-primary-foreground' : 'text-sidebar-foreground/60 group-hover:text-sidebar-accent-foreground',
+                        )}
+                        aria-hidden
+                      />
                       {!collapsed && <span className="truncate">{item.label}</span>}
                       {!collapsed && item.badge && (
                         <span
                           className={cn(
-                            'ml-auto rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums',
+                            'ml-auto rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums',
                             active
                               ? 'bg-sidebar-primary-foreground/20 text-sidebar-primary-foreground'
                               : 'bg-sidebar-accent text-sidebar-accent-foreground',
@@ -109,14 +130,23 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: Si
       </nav>
 
       {!collapsed && (
-        <div className="flex shrink-0 flex-col gap-3 border-t border-sidebar-border px-3 py-4">
-          <UpgradePrompt
-            variant="sidebar"
-            title="Upgrade to Pro"
-            description="Unlock advanced features and higher limits."
-            actionLabel="Upgrade now"
-          />
-          <p className="px-1 text-xs text-sidebar-foreground/55">Built by Lumyn Technologies</p>
+        <div className="mt-auto flex shrink-0 flex-col gap-3 border-t border-sidebar-border/70 px-2 pt-4">
+          <Link
+            href="/billing"
+            className="group flex items-center gap-2.5 rounded-xl border border-sidebar-border/70 bg-linear-to-br from-sidebar-accent to-sidebar px-2.5 py-2.5 transition-all hover:border-sidebar-ring/60 hover:shadow-md focus-visible:ring-2 focus-visible:ring-sidebar-ring outline-none"
+          >
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground transition-transform group-hover:scale-105">
+              <Sparkles className="size-4" aria-hidden />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-sm font-medium">Upgrade to Pro</span>
+              <span className="truncate text-xs text-sidebar-foreground/55">
+                Unlock advanced features
+              </span>
+            </span>
+            <span className="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
+          </Link>
+          <p className="px-1 text-[11px] text-sidebar-foreground/40">Built by Lumyn Technologies</p>
         </div>
       )}
     </div>

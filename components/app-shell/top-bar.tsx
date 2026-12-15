@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { Menu } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
@@ -13,22 +14,32 @@ export function TopBar({ onOpenNavigation }: { onOpenNavigation: () => void }) {
   const currentLabel = findNavItem(pathname)?.label ?? 'Overview'
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:gap-3 lg:px-8">
-      <Button variant="ghost" size="icon" className="shrink-0 lg:hidden" onClick={onOpenNavigation} aria-label="Open navigation">
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-border/70 bg-background/80 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 sm:gap-3 lg:px-8">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="shrink-0 lg:hidden"
+        onClick={onOpenNavigation}
+        aria-label="Open navigation"
+      >
         <Menu aria-hidden />
       </Button>
 
       <div className="hidden min-w-0 items-baseline gap-2 md:flex">
-        <span className="text-sm text-muted-foreground">Lumyn Flow</span>
-        <span className="text-muted-foreground/50" aria-hidden>
+        <Link href="/dashboard" className="text-sm font-semibold tracking-tight">
+          Lumyn Flow
+        </Link>
+        <span className="text-muted-foreground/30" aria-hidden>
           /
         </span>
-        <span className="truncate text-sm font-medium">{currentLabel}</span>
+        <span className="truncate text-sm text-muted-foreground">{currentLabel}</span>
       </div>
 
-      <GlobalSearch className="min-w-0 flex-1 md:ml-auto md:max-w-sm md:flex-none md:w-80" />
+      <div className="ml-auto hidden min-w-0 flex-1 justify-end md:flex lg:pl-6">
+        <GlobalSearch className="w-full max-w-sm" />
+      </div>
 
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-0.5 md:gap-1">
         <NotificationsMenu />
         <UserMenu />
       </div>

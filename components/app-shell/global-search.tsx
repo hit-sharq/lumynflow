@@ -87,13 +87,13 @@ export function GlobalSearch({ className }: { className?: string }) {
             router.push(destination)
           }
         }}
-        className="h-9 bg-card pl-9"
+        className="h-9 border-border/70 bg-card/80 pl-9 shadow-sm backdrop-blur transition-shadow focus-visible:border-ring/60 focus-visible:ring-ring/30"
       />
 
       {showResults && (
         <div
           id="global-search-results"
-          className="absolute top-full right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-xl border border-border bg-popover shadow-lg"
+          className="absolute top-full right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-xl border border-border bg-popover/95 p-1.5 shadow-xl shadow-black/5 backdrop-blur"
         >
           {results.length === 0 ? (
             <p className="px-3 py-6 text-center text-sm text-muted-foreground">No matches for “{query}”</p>

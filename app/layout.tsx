@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import { ClerkProvider } from '@clerk/nextjs'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
   description:
     'Lumyn Flow automates business workflows, forms, approvals, tasks and customer records in one workspace. Built by Lumyn Technologies.',
   applicationName: 'Lumyn Flow',
-  generator: 'v0.app',
+  generator: 'Lumyn Technologies',
   icons: {
     icon: [
       {
@@ -54,7 +53,6 @@ export default function RootLayout({
       >
         <body className="font-sans antialiased" suppressHydrationWarning>
           <TooltipProvider>{children}</TooltipProvider>
-          {process.env.NODE_ENV === 'production' && <Analytics />}
         </body>
       </html>
     </ClerkProvider>

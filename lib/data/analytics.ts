@@ -29,13 +29,15 @@ export function getAnalyticsSeries(range: DateRange): AnalyticsPoint[] {
     const executions = Math.round(14 + wave * 10 + (index % 5) * 2)
     const completionFactor = 0.82 + 0.1 * Math.cos(index / 4)
     const completed = Math.min(executions, Math.round(executions * completionFactor))
+    const tasksCreated = 3 + ((index * 7) % 5)
+    const tasksCompleted = Math.min(tasksCreated, Math.round(tasksCreated * (0.6 + 0.35 * Math.cos(index / 6))))
 
     return {
       label: labelFormatter.format(new Date(REFERENCE_DAY_MS - dayOffset * DAY_MS)),
       executions,
       completed,
-      tasksCreated: 3 + ((index * 7) % 5),
-      tasksCompleted: 2 + ((index * 11) % 5),
+      tasksCreated,
+      tasksCompleted,
       submissions: 2 + ((index * 3) % 6),
     }
   })
