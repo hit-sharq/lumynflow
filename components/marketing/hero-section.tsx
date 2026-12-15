@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { CalendarDays, Check, GitBranch } from 'lucide-react'
 import { PillLink } from '@/components/marketing/pill-link'
 
@@ -26,8 +27,17 @@ export function HeroSection() {
         <p className="max-w-md text-pretty text-lg leading-relaxed text-white/75">
           Lumyn Flow connects approvals, tasks and operations in one workspace, so work keeps moving without manual follow-up.
         </p>
-        <PillLink href="/sign-up">Get started</PillLink>
-        <p className="text-sm text-white/65">Free plan includes 2 workflows and 50 executions each month.</p>
+        <PillLink href="/sign-up">Get started free</PillLink>
+        <Link
+          href="#how-it-works"
+          className="text-sm font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
+        >
+          See how it works
+        </Link>
+        <p className="max-w-md text-sm leading-relaxed text-white/60">
+          Built for anyone leading a team — from a single operator to a growing organisation. Free plan
+          includes 2 workflows and 50 executions each month.
+        </p>
       </div>
 
       <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
