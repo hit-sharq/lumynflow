@@ -1,21 +1,25 @@
 import {
   BarChart3,
-  Bot,
   ClipboardCheck,
   FileInput,
   Plug,
   UsersRound,
   Workflow,
 } from 'lucide-react'
+import { BrandGlyph } from '@/components/marketing/brand-glyph'
 
-const FEATURES = [
+const FEATURES: {
+  icon: React.ComponentType<any> | null
+  title: string
+  description: string
+}[] = [
   {
     icon: Workflow,
     title: 'Workflow automation',
     description: 'Turn repeated steps into workflows that run on triggers, schedules and approvals.',
   },
   {
-    icon: Bot,
+    icon: null,
     title: 'AI workflow generation',
     description: 'Describe a process in plain language and get an editable draft in seconds.',
   },
@@ -59,7 +63,11 @@ export function FeaturesSection() {
         <ul className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((feature) => (
             <li key={feature.title} className="flex flex-col gap-3 bg-card p-6">
-              <feature.icon aria-hidden className="size-5 text-primary" />
+              {feature.icon ? (
+                <feature.icon aria-hidden className="size-5 text-primary" />
+              ) : (
+                <BrandGlyph className="size-5" />
+              )}
               <h3 className="text-base font-semibold text-foreground">{feature.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
             </li>

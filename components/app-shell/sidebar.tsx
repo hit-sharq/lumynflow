@@ -1,6 +1,6 @@
 'use client'
 
-import { PanelLeftClose, PanelLeftOpen, Zap } from 'lucide-react'
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
@@ -8,6 +8,7 @@ import { useTasks } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { isNavItemActive, NAV_SECTIONS, type NavBadge } from './nav-config'
 import { WorkspaceSwitcher } from './workspace-switcher'
+import { BrandGlyph } from '@/components/marketing/brand-glyph'
 
 type SidebarProps = {
   collapsed?: boolean
@@ -33,8 +34,8 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: Si
         )}
       >
         <div className={cn('flex min-w-0 items-center gap-3', collapsed && 'justify-center')}>
-          <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand to-chart-3 text-brand-foreground shadow-lg shadow-brand/25">
-            <Zap className="size-4" aria-hidden />
+          <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-lg shadow-brand/25 ring-1 ring-white/10">
+            <BrandGlyph className="size-10 rounded-xl" />
             <span aria-hidden className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-sidebar bg-success" />
           </span>
           {!collapsed && (
@@ -136,7 +137,7 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: Si
             className="group flex items-center gap-2.5 rounded-xl border border-sidebar-border/70 bg-linear-to-br from-sidebar-accent to-sidebar px-2.5 py-2.5 transition-all hover:border-sidebar-ring/60 hover:shadow-md focus-visible:ring-2 focus-visible:ring-sidebar-ring outline-none"
           >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground transition-transform group-hover:scale-105">
-              <Zap className="size-4" aria-hidden />
+              <BrandGlyph className="size-6 rounded-md" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="text-sm font-medium">Upgrade to Pro</span>

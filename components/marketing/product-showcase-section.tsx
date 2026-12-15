@@ -1,4 +1,5 @@
-import { Bot, CheckCircle2, ClipboardList, FileText, GitBranch, LayoutDashboard } from 'lucide-react'
+import { CheckCircle2, ClipboardList, FileText, GitBranch, LayoutDashboard } from 'lucide-react'
+import { BrandGlyph } from '@/components/marketing/brand-glyph'
 
 const BAR_HEIGHTS = ['h-6', 'h-10', 'h-8', 'h-14', 'h-11', 'h-16', 'h-9']
 
@@ -84,7 +85,7 @@ export function ProductShowcaseSection() {
             Create an approval flow for leave requests.
           </p>
           <p className="flex max-w-[90%] items-start gap-2 rounded-lg bg-muted px-3 py-2 text-xs text-foreground">
-            <Bot aria-hidden className="mt-0.5 size-3.5 shrink-0 text-primary" />
+            <BrandGlyph className="mt-0.5 size-3.5 shrink-0" />
             Drafted 4 steps with manager and HR approval. Review and publish when ready.
           </p>
         </ShowcaseCard>
