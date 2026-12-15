@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server'
 
 export type ApiContext = { request: Request }
 
-export function jsonError(message: string, status = 500, details?: unknown) {
-  return NextResponse.json({ error: message, details }, { status })
+export function jsonError(message: string, status = 500) {
+  return NextResponse.json({ error: message }, { status })
 }
 
 export function withApiHandler<T extends (request: Request, context: any) => Promise<NextResponse>>(
@@ -13,11 +13,9 @@ export function withApiHandler<T extends (request: Request, context: any) => Pro
     try {
       return await handler(request, context)
     } catch (error) {
-      console.error('[api]', request.method, request.url, error)
-      const message = error instanceof Error ? error.message : 'Internal server error'
-      // Never leak internals to the client in production.
-      const isDev = process.env.NODE_ENV !== 'production'
-      return jsonError(isDev ? message : 'Internal server error', 500, isDev ? { message } : undefined)
+      // Log the real cause server-side; return only a generic, non-revealing message.
+      console.error('[api]', request.method, new URL(request.url).pathname, error)
+      return jsonError('Something went wrong on our end. Please try again.', 500)
     }
   }) as T
 }
