@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, Plus, Sparkles } from 'lucide-react'
+import { ArrowRight, Plus, Workflow } from 'lucide-react'
 import Link from 'next/link'
 import { UpgradePrompt } from '@/components/shared/upgrade-prompt'
 import { buttonVariants } from '@/components/ui/button'
@@ -57,14 +57,14 @@ export function DashboardView() {
             <UpgradePrompt
               variant="brand"
               title="Unlock the full power of Lumyn Flow"
-              description="Get advanced automation, AI features and more."
+              description="Get advanced automation, integrations and more."
               actionLabel="Upgrade to Pro"
             />
             <Link
               href="/ai-assistant"
               className={buttonVariants({ variant: 'outline', size: 'sm', className: 'w-full' })}
             >
-              <Sparkles aria-hidden />
+              <Workflow aria-hidden />
               Try the AI assistant
             </Link>
             <Link href="/workflows/new" className={buttonVariants({ size: 'sm', className: 'w-full' })}>

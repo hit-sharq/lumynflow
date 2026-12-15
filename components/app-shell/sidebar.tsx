@@ -1,6 +1,6 @@
 'use client'
 
-import { PanelLeftClose, PanelLeftOpen, Sparkles, Zap } from 'lucide-react'
+import { PanelLeftClose, PanelLeftOpen, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
@@ -136,7 +136,7 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: Si
             className="group flex items-center gap-2.5 rounded-xl border border-sidebar-border/70 bg-linear-to-br from-sidebar-accent to-sidebar px-2.5 py-2.5 transition-all hover:border-sidebar-ring/60 hover:shadow-md focus-visible:ring-2 focus-visible:ring-sidebar-ring outline-none"
           >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground transition-transform group-hover:scale-105">
-              <Sparkles className="size-4" aria-hidden />
+              <Zap className="size-4" aria-hidden />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="text-sm font-medium">Upgrade to Pro</span>

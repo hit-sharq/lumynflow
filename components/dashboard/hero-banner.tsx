@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Workflow } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { buttonVariants } from '@/components/ui/button'
@@ -38,8 +38,8 @@ export function HeroBanner() {
         <div className="flex max-w-2xl flex-col gap-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-foreground/15 px-3 py-1 text-xs font-medium tracking-wide backdrop-blur-sm">
-              <Sparkles className="size-3.5" aria-hidden />
-              AI-powered overview
+              <Workflow className="size-3.5" aria-hidden />
+              Live workspace overview
             </span>
             {!noticeDismissed && unread > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-foreground/15 px-3 py-1 text-xs font-medium backdrop-blur-sm">
@@ -67,7 +67,7 @@ export function HeroBanner() {
               href="/ai-assistant"
               className={buttonVariants({ size: 'lg', className: 'bg-brand-foreground text-sidebar shadow-sm hover:bg-brand-foreground/90' })}
             >
-              <Sparkles aria-hidden className="size-4" />
+              <Workflow aria-hidden className="size-4" />
               Ask the AI assistant
               <ArrowRight aria-hidden className="size-4" />
             </Link>

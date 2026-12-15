@@ -1,5 +1,4 @@
-import Image from 'next/image'
-import { CalendarDays } from 'lucide-react'
+import { CalendarDays, Check, GitBranch } from 'lucide-react'
 import { PillLink } from '@/components/marketing/pill-link'
 
 const RUN_BARS = [38, 62, 46, 78, 55, 90, 68]
@@ -32,15 +31,54 @@ export function HeroSection() {
       </div>
 
       <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
-          <Image
-            src="/images/hero-laptop.png"
-            alt="A team member working on a laptop at a bright desk"
-            fill
-            priority
-            sizes="(min-width: 1024px) 40vw, 90vw"
-            className="object-cover"
-          />
+        <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-2xl shadow-black/30 backdrop-blur-sm">
+          <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+            <span aria-hidden className="size-2.5 rounded-full bg-red-400/80" />
+            <span aria-hidden className="size-2.5 rounded-full bg-amber-300/80" />
+            <span aria-hidden className="size-2.5 rounded-full bg-emerald-400/80" />
+            <p className="ml-2 truncate text-xs font-medium text-white/60">Leave request approval</p>
+          </div>
+
+          <div className="space-y-3 p-4">
+            <div className="flex items-center gap-3 rounded-xl bg-white/5 p-3">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-chart-3/20 text-chart-3">
+                <GitBranch aria-hidden className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-white">Leave form submitted</p>
+                <p className="text-xs text-white/50">Trigger · Priya Nair</p>
+              </div>
+              <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+                Ran
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3 rounded-xl bg-white/5 p-3">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-chart-1/20 text-chart-3">
+                <Check aria-hidden className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-white">Manager review</p>
+                <p className="text-xs text-white/50">Approval · Daniel Okafor</p>
+              </div>
+              <span className="rounded-full bg-chart-3/15 px-2 py-0.5 text-[11px] font-medium text-chart-3">
+                Waiting
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3 rounded-xl bg-white/5 p-3">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-warning/20 text-warning-foreground">
+                <CalendarDays aria-hidden className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-white">Notify employee</p>
+                <p className="text-xs text-white/50">Action · calendar + email</p>
+              </div>
+              <span className="rounded-full bg-muted-foreground/15 px-2 py-0.5 text-[11px] font-medium text-white/60">
+                Queued
+              </span>
+            </div>
+          </div>
         </div>
 
         <div className="absolute right-0 top-8 w-56 rounded-2xl bg-card p-4 text-card-foreground shadow-xl sm:w-64">

@@ -9,7 +9,6 @@ import {
   ListChecks,
   Plug,
   Settings,
-  Sparkles,
   UsersRound,
   Workflow,
   type LucideIcon,
@@ -47,7 +46,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: '/analytics', label: 'Analytics', icon: BarChart3 },
       { href: '/integrations', label: 'Integrations', icon: Plug },
-      { href: '/ai-assistant', label: 'AI Assistant', icon: Sparkles, badge: 'new' },
+      { href: '/ai-assistant', label: 'AI Assistant', icon: Workflow, badge: 'new' },
     ],
   },
   {
