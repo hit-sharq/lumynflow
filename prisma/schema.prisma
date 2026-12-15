@@ -69,6 +69,7 @@ model Workspace {
   slug     String
   timezone String
   plan     String
+  subscriptions Subscription[]
 }
 
 model Member {
@@ -206,4 +207,30 @@ model ActivityEvent {
   text String
   time String
   actorId String
+}
+
+enum SubscriptionStatus {
+  INCOMPLETE
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  UNPAID
+}
+
+model Subscription {
+  id                String            @id @default(cuid())
+  workspaceId       String
+  plan              String
+  status            SubscriptionStatus @default(INCOMPLETE)
+  paystackReference String?           @unique
+  paystackEmail     String?
+  amountKes         Int               @default(0)
+  cycle             String            @default("monthly") // monthly | annual
+  currentPeriodEnd  DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  workspace         Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+  @@index([status])
 }
