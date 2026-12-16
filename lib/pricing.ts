@@ -69,7 +69,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       'Advanced automation',
       'Full analytics',
-      'Advanced automation',
+      'Custom automations',
       'Priority support',
     ],
     ctaLabel: 'Choose Business',

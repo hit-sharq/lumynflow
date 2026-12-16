@@ -110,8 +110,8 @@ export function PricingSection() {
               </dl>
 
               <ul className="flex flex-1 flex-col gap-2">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm text-foreground">
+                {plan.features.map((feature, index) => (
+                  <li key={`${plan.id}-${index}`} className="flex items-start gap-2 text-sm text-foreground">
                     <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
                     {feature}
                   </li>
