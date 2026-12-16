@@ -46,7 +46,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: '/analytics', label: 'Analytics', icon: BarChart3 },
       { href: '/integrations', label: 'Integrations', icon: Plug },
-      { href: '/ai-assistant', label: 'AI Assistant', icon: Workflow, badge: 'new' },
+      { href: '/templates', label: 'Templates', icon: Workflow, badge: 'new' },
     ],
   },
   {

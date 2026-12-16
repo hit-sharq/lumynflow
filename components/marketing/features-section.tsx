@@ -20,8 +20,8 @@ const FEATURES: {
   },
   {
     icon: null,
-    title: 'AI workflow generation',
-    description: 'Describe a process in plain language and get an editable draft in seconds.',
+    title: 'Guided workflow templates',
+    description: 'Start from a ready-made template for common processes and edit every step.',
   },
   {
     icon: ClipboardCheck,

@@ -34,12 +34,28 @@ export const POST = withApiHandler(async (request: Request) => {
     return jsonError('Unknown plan.', 400)
   }
 
-  // Find the user's workspace. The app currently uses the first workspace in the store.
-  const workspace = await prisma.workspace.findFirst()
+  // Find the user's workspace (or create one on first paid checkout).
+  const membership = await prisma.workspaceMember.findFirst({
+    where: { userId },
+    include: { workspace: true },
+  })
 
-  if (!workspace) {
-    return jsonError('No workspace found for this account.', 409)
-  }
+  const workspace = membership
+    ? membership.workspace
+    : await prisma.workspace.create({
+        data: {
+          id: `ws_${userId.slice(0, 12)}_${Date.now()}`,
+          name: 'My Workspace',
+          slug: `ws-${userId.slice(0, 12)}-${Date.now()}`,
+          timezone: 'Africa/Nairobi',
+          plan: 'free',
+        },
+      }).then(async (created) => {
+        await prisma.workspaceMember.create({
+          data: { workspaceId: created.id, userId, role: 'owner' },
+        })
+        return created
+      })
 
   // Don't double-charge: if there's already an active subscription for this plan, stop.
   const existing = await prisma.subscription.findFirst({

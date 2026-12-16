@@ -33,6 +33,13 @@ async function main() {
 
   await prisma.workspace.createMany({ data: seedWorkspaces })
   await prisma.member.createMany({ data: seedMembers })
+  await prisma.workspaceMember.createMany({
+    data: [
+      { workspaceId: 'ws-harbor', userId: 'm1', role: 'owner' },
+      { workspaceId: 'ws-brightline', userId: 'm1', role: 'admin' },
+      { workspaceId: 'ws-lumyn', userId: 'm1', role: 'owner' },
+    ],
+  })
 
   for (const workflow of seedWorkflows) {
     await prisma.workflow.create({

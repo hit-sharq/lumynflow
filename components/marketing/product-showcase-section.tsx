@@ -80,13 +80,13 @@ export function ProductShowcaseSection() {
           </div>
         </ShowcaseCard>
 
-        <ShowcaseCard id="showcase-ai" title="AI workflow assistant" description="Describe the process you need and review the draft before anything goes live.">
+        <ShowcaseCard id="showcase-ai" title="Workflow templates" description="Start from a template for the process you need, then edit and publish it.">
           <p className="max-w-[85%] self-end rounded-lg bg-primary px-3 py-2 text-xs text-primary-foreground">
             Create an approval flow for leave requests.
           </p>
           <p className="flex max-w-[90%] items-start gap-2 rounded-lg bg-muted px-3 py-2 text-xs text-foreground">
             <BrandGlyph className="mt-0.5 size-3.5 shrink-0" />
-            Drafted 4 steps with manager and HR approval. Review and publish when ready.
+            Pulled a 4-step template with manager and HR approval. Review and publish when ready.
           </p>
         </ShowcaseCard>
 

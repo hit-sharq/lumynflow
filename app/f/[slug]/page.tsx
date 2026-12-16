@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useParams } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -24,16 +25,9 @@ type FormPayload = {
   fields: Field[]
 }
 
-export default function PublicFormPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const [slug, setSlug] = useState<string | null>(null)
-
-  useEffect(() => {
-    params.then((p) => setSlug(p.slug))
-  }, [params])
+export default function PublicFormPage() {
+  const params = useParams<{ slug: string }>()
+  const slug = params?.slug as string | undefined
 
   const [form, setForm] = useState<FormPayload | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)

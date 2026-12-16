@@ -61,11 +61,11 @@ export function DashboardView() {
               actionLabel="Upgrade to Pro"
             />
             <Link
-              href="/ai-assistant"
+              href="/templates"
               className={buttonVariants({ variant: 'outline', size: 'sm', className: 'w-full' })}
             >
               <Workflow aria-hidden />
-              Try the AI assistant
+              Browse templates
             </Link>
             <Link href="/workflows/new" className={buttonVariants({ size: 'sm', className: 'w-full' })}>
               <Plus aria-hidden />

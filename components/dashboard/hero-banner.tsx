@@ -64,11 +64,11 @@ export function HeroBanner() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/ai-assistant"
+              href="/templates"
               className={buttonVariants({ size: 'lg', className: 'bg-brand-foreground text-sidebar shadow-sm hover:bg-brand-foreground/90' })}
             >
               <Workflow aria-hidden className="size-4" />
-              Ask the AI assistant
+              Browse templates
               <ArrowRight aria-hidden className="size-4" />
             </Link>
             <Link

@@ -5,7 +5,7 @@ const STEPS = [
   },
   {
     title: 'Build your workflow',
-    description: 'Add triggers, tasks and approvals, or let the AI assistant draft the first version.',
+    description: 'Add triggers, tasks and approvals, or start from a template for the first version.',
   },
   {
     title: 'Automate and track your operations',

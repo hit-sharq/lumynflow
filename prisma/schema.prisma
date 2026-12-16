@@ -64,12 +64,24 @@ enum FieldType {
 }
 
 model Workspace {
-  id       String @id
-  name     String
-  slug     String
-  timezone String
-  plan     String
-  subscriptions Subscription[]
+  id              String            @id
+  name            String
+  slug            String
+  timezone        String
+  plan            String
+  subscriptions  Subscription[]
+  members         WorkspaceMember[]
+}
+
+model WorkspaceMember {
+  id          String @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        Role
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
 }
 
 model Member {

@@ -43,12 +43,12 @@ export const PRICING_PLANS: PricingPlan[] = [
   {
     id: 'professional',
     name: 'Professional',
-    summary: 'AI-assisted automation and integrations for operations teams.',
+    summary: 'Automation and integrations for operations teams.',
     monthlyPriceKes: 2500,
     limits: { workflows: '50', executionsPerMonth: '5,000', teamMembers: '10' },
     features: [
       'Advanced analytics',
-      'AI workflow assistant',
+      'Workflow templates',
       'Integrations',
       'Priority support',
     ],
@@ -69,7 +69,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       'Advanced automation',
       'Full analytics',
-      'AI features',
+      'Advanced automation',
       'Priority support',
     ],
     ctaLabel: 'Choose Business',

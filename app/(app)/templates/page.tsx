@@ -36,14 +36,14 @@ export default function AiAssistantPage() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">AI Assistant</h1>
-        <p className="text-sm text-muted-foreground">Describe a process and get a workflow draft.</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">Workflow Templates</h1>
+        <p className="text-sm text-muted-foreground">Start from a template for your process and edit every step.</p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>New workflow from prompt</CardTitle>
-          <CardDescription>Try one of the examples below.</CardDescription>
+          <CardTitle>Create from a template</CardTitle>
+          <CardDescription>Pick an example or describe your process.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
@@ -62,7 +62,7 @@ export default function AiAssistantPage() {
             </div>
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="prompt">Describe the process</Label>
+            <Label htmlFor="prompt">Describe your process</Label>
             <Textarea id="prompt" value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="Create a leave approval workflow..." />
           </div>
           <div className="flex flex-col gap-2">
@@ -73,7 +73,7 @@ export default function AiAssistantPage() {
               <option value="2">Acknowledge step</option>
             </select>
           </div>
-          <Button onClick={generate}>Generate workflow</Button>
+          <Button onClick={generate}>Build workflow</Button>
         </CardContent>
       </Card>
 

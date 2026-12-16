@@ -14,12 +14,12 @@ const FAQS = [
   {
     question: 'What is a workflow?',
     answer:
-      'A workflow is a set of steps, tasks and approvals that starts from a trigger such as a new form submission. You can build one step by step or describe the process to the AI assistant.',
+      'A workflow is a set of steps, tasks and approvals that starts from a trigger such as a new form submission. You can build one step by step or start from a template.',
   },
   {
-    question: 'Which AI features are included?',
+    question: 'What about guided templates?',
     answer:
-      'The AI workflow assistant is included from the Professional plan and drafts workflows from a plain-language description. You review every draft before it goes live.',
+      'Templates are available across plans, and more advanced automation is included from the Professional plan. You review every workflow before it goes live.',
   },
   {
     question: 'What happens when I reach my plan limit?',
