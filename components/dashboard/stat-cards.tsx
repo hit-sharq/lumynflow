@@ -55,18 +55,26 @@ function StatCard({ label, value, hint, icon: Icon, tone, spark, href, delay }: 
     <Card elevated className="dash-enter dash-card-hover group relative overflow-hidden" data-delay={delay}>
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-current opacity-[0.03] blur-2xl"
+        className={cn(
+          'absolute inset-x-0 top-0 h-0.5 bg-linear-to-r',
+          TONE_ACCENT[tone],
+        )}
       />
-      <CardContent className="flex h-full flex-col gap-3 py-4">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-current opacity-[0.04] blur-2xl"
+      />
+      <CardContent className="flex h-full flex-col gap-3 py-5">
         <div className="flex items-start justify-between gap-2">
-          <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-lg transition-transform group-hover:scale-105', TONE_CLASSES[tone])}>
-            <Icon className="size-4.5" aria-hidden />
+          <span className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl', TONE_CLASSES[tone])}>
+            <Icon className="size-5" aria-hidden />
           </span>
           <Link
             href={href}
             aria-label={`View ${label.toLowerCase()}`}
-            className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-muted-foreground opacity-100 transition-opacity focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring sm:opacity-0 sm:group-hover:opacity-100"
           >
+            View
             <ArrowUpRight className="size-3.5" aria-hidden />
           </Link>
         </div>
@@ -74,14 +82,21 @@ function StatCard({ label, value, hint, icon: Icon, tone, spark, href, delay }: 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="text-sm leading-snug font-medium text-muted-foreground">{label}</p>
           <div className="flex items-end justify-between gap-2">
-            <span className="text-3xl font-semibold tabular-nums tracking-tight">{value}</span>
-            <Sparkline values={spark} className="text-current text-muted-foreground/60" />
+            <span className="text-4xl font-semibold tabular-nums leading-none tracking-tight">{value}</span>
+            <Sparkline values={spark} className="text-current text-muted-foreground/50" />
           </div>
           <p className="text-xs leading-snug text-muted-foreground">{hint}</p>
         </div>
       </CardContent>
     </Card>
   )
+}
+
+const TONE_ACCENT: Record<Tone, string> = {
+  brand: 'from-brand/70 to-chart-3/70',
+  success: 'from-success/70 to-chart-4/70',
+  warning: 'from-warning/70 to-chart-5/70',
+  info: 'from-info/70 to-chart-2/70',
 }
 
 export function StatCards() {

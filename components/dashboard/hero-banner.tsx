@@ -86,27 +86,29 @@ export function HeroBanner() {
           </div>
         </div>
 
-        <div className="relative flex shrink-0 items-center justify-center lg:justify-end" aria-hidden>
-          <div className="dash-float flex size-52 flex-col items-center justify-center gap-4 rounded-3xl border border-brand-foreground/15 bg-brand-foreground/10 p-6 backdrop-blur-md sm:size-56">
-            <span className="dash-avatar bg-brand-foreground/15 text-brand-foreground" style={{ fontSize: '1.25rem' }}>
-              {getInitials(members.find((member) => member.id === CURRENT_USER_ID)?.name ?? 'User')}
-            </span>
-            <div className="flex flex-col items-center gap-1">
-              <p className="text-[11px] font-semibold tracking-wider text-brand-foreground/60 uppercase">Active now</p>
-              <p className="text-3xl font-semibold tabular-nums">{activeCount}</p>
+        <div className="relative flex shrink-0 flex-col gap-3 lg:items-end" aria-hidden>
+          <div className="dash-float flex w-full flex-col gap-4 rounded-3xl border border-brand-foreground/20 bg-brand-foreground/10 p-5 backdrop-blur-md sm:w-72">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-semibold tracking-wider text-brand-foreground/70 uppercase">Active now</p>
+              <span className="size-2.5 rounded-full bg-emerald-300 shadow-[0_0_0_4px_rgba(255,255,255,0.15)]" />
             </div>
-            <div className="flex w-full items-center gap-2">
-              <div
-                className="dash-progress flex-1 bg-brand-foreground/20"
-                role="progressbar"
-                aria-label="Workflow activity"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={pausePercent}
-              >
+            <p className="text-4xl font-semibold tabular-nums leading-none">{activeCount}</p>
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between text-xs text-brand-foreground/80">
+                <span>Workflow activity</span>
+                <span className="font-mono tabular-nums">{pausePercent}%</span>
+              </div>
+              <div className="dash-progress bg-brand-foreground/20">
                 <span className="bg-brand-foreground" style={{ width: `${pausePercent}%` }} />
               </div>
-              <span className="text-xs tabular-nums text-brand-foreground/70">{pausePercent}%</span>
+            </div>
+            <div className="flex items-center gap-2 border-t border-brand-foreground/15 pt-3 text-xs text-brand-foreground/75">
+              <span className="dash-avatar bg-brand-foreground/20 text-brand-foreground" style={{ fontSize: '0.625rem' }}>
+                {getInitials(members.find((member) => member.id === CURRENT_USER_ID)?.name ?? 'U')}
+              </span>
+              <span>
+                {members.find((member) => member.id === CURRENT_USER_ID)?.name.split(' ')[0] ?? 'You'} · workspace
+              </span>
             </div>
           </div>
         </div>
