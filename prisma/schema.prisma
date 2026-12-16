@@ -199,12 +199,14 @@ model Customer {
 }
 
 model Integration {
-  id        String @id
-  name      String
-  category  String
+  id          String   @id
+  name        String
+  category    String
   description String
-  connected Boolean  @default(false)
-  available Boolean  @default(true)
+  connected   Boolean  @default(false)
+  available   Boolean  @default(true)
+  webhookUrl  String?
+  settings    Json?    @default("{}")
 }
 
 model Notification {

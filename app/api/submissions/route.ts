@@ -82,6 +82,10 @@ export const POST = withApiHandler(async (request: Request) => {
     })
     if (emails.assignee.to) void sendEmail(emails.assignee)
     if (emails.submitter.to) void sendEmail(emails.submitter)
+
+    // Notify Slack if connected (fire-and-forget).
+    void import('@/lib/integrations')
+      .then((m) => m.notifySlackSubmission({ submitterName: String(submitterName), formName: formId, taskTitle: `New submission: ${String(submitterName).slice(0, 80)}` }))
   }
 
   return NextResponse.json(submission, { status: 201 })

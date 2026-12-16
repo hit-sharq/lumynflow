@@ -147,4 +147,5 @@ export type Integration = {
   description: string
   connected: boolean
   available: boolean
+  webhookUrl?: string | null
 }

@@ -473,7 +473,7 @@ export const seedActivity: ActivityEvent[] = [
 ]
 
 export const seedIntegrations: Integration[] = [
-  { id: 'int-slack', name: 'Slack', category: 'Messaging', description: 'Post approval requests and task updates to channels.', connected: true, available: true },
+  { id: 'int-slack', name: 'Slack', category: 'Messaging', description: 'Post approval requests and task updates to channels.', connected: false, available: true, webhookUrl: null },
   { id: 'int-gdrive', name: 'Google Drive', category: 'Storage', description: 'Attach contracts and receipts from shared folders.', connected: true, available: true },
   { id: 'int-gmail', name: 'Gmail', category: 'Email', description: 'Start workflows from labelled incoming email.', connected: false, available: true },
   { id: 'int-hubspot', name: 'HubSpot', category: 'CRM', description: 'Sync deals and customers with the customer list.', connected: false, available: true },
