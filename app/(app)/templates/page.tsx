@@ -18,9 +18,9 @@ export default function AiAssistantPage() {
   const [variant, setVariant] = useState('0')
   const [draft, setDraft] = useState<WorkflowDraft | null>(null)
 
-  const generate = () => {
+  const generate = async () => {
     if (!prompt.trim()) return
-    setDraft(generateWorkflowDraft(prompt, Number(variant)))
+    setDraft((await generateWorkflowDraft(prompt, Number(variant))) ?? null)
   }
 
   const createFromDraft = () => {

@@ -69,6 +69,19 @@ export const POST = withApiHandler(async (request: Request) => {
         dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
       },
     })
+
+    // Email the assignee and the requester (no-ops if SMTP isn't configured).
+    const { sendEmail, submissionAssignedEmails } = await import('@/lib/email')
+    const emails = submissionAssignedEmails({
+      submitterName: String(submitterName),
+      submitterEmail: String(submitterEmail ?? ''),
+      formName: formId,
+      assigneeName: assignee.name,
+      assigneeEmail: (assignee as any).email ?? '',
+      taskTitle: `New submission: ${String(submitterName).slice(0, 80)}`,
+    })
+    if (emails.assignee.to) void sendEmail(emails.assignee)
+    if (emails.submitter.to) void sendEmail(emails.submitter)
   }
 
   return NextResponse.json(submission, { status: 201 })
