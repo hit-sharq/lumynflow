@@ -26,3 +26,50 @@ export const PUT = withApiHandler(async (request: Request) => {
   }
   return NextResponse.json({ ok: true })
 })
+
+export const POST = withApiHandler(async (request: Request) => {
+  let body: any
+  try {
+    body = await request.json()
+  } catch {
+    return jsonError('Invalid JSON body', 400)
+  }
+
+  const { formId, submitterName, submitterEmail, answers } = body ?? {}
+
+  if (!formId || !submitterName || !answers) {
+    return jsonError('formId, submitterName and answers are required.', 400)
+  }
+
+  const submission = await prisma.submission.create({
+    data: {
+      id: `sub_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      formId,
+      submitterName: String(submitterName),
+      submitterEmail: submitterEmail ? String(submitterEmail) : '',
+      submittedAt: new Date(),
+      status: 'new',
+      answers: answers as any,
+    },
+  })
+
+  // Auto-create an assigned task so work doesn't get lost (the core loop).
+  const assignee = await prisma.member.findFirst({ where: { status: 'active' } })
+  if (assignee) {
+    await prisma.task.create({
+      data: {
+        id: `tk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        title: `New submission: ${String(submitterName).slice(0, 80)}`,
+        description: `From form ${formId}. Submitted by ${submitterName}${
+          submitterEmail ? ` <${submitterEmail}>` : ''
+        }.`,
+        assigneeId: assignee.id,
+        priority: 'medium',
+        status: 'todo',
+        dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      },
+    })
+  }
+
+  return NextResponse.json(submission, { status: 201 })
+})

@@ -20,7 +20,19 @@ type FormItem = {
   fields?: FieldItem[]
 }
 
-export const GET = withApiHandler(async () => {
+export const GET = withApiHandler(async (request: Request) => {
+  const url = new URL(request.url)
+  const slug = url.searchParams.get('slug')
+
+  if (slug) {
+    const form = await prisma.form.findFirst({
+      where: { slug, status: 'open' },
+      include: { fields: true },
+    })
+    if (!form) return jsonError('Form not found', 404)
+    return NextResponse.json(form)
+  }
+
   const forms = await prisma.form.findMany({
     include: { fields: true },
   })

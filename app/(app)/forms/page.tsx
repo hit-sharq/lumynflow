@@ -70,6 +70,14 @@ export default function FormsPage() {
               <CardContent className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                 <span>{form.fields.length} fields</span>
                 <span>Slug: {form.slug}</span>
+                <a
+                  href={`/f/${form.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-brand underline-offset-4 hover:underline"
+                >
+                  Open form ↗
+                </a>
                 <span>Created {formatDate(form.createdAt)}</span>
                 <Button
                   variant="outline"
