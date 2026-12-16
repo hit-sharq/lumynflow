@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Pricing | Lumyn Flow',
   description:
     'Simple plans for teams that need to run requests, approvals and tasks in one place. Start free or scale with a paid plan.',
+  alternates: { canonical: '/pricing' },
 }
 
 export default function PricingPage() {

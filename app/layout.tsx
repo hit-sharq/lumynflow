@@ -8,11 +8,54 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Lumyn Flow | Workflow automation for business teams',
+  metadataBase: new URL(
+    (process.env.SITE_URL || 'https://lumynflow.co.ke').replace(/\/$/, ''),
+  ),
+  title: {
+    default: 'Lumyn Flow | Workflow automation and operations for teams',
+    template: '%s | Lumyn Flow',
+  },
   description:
-    'Lumyn Flow automates business workflows, forms, approvals, tasks and customer records in one workspace. Built by Lumyn Technologies.',
+    'Lumyn Flow brings requests, approvals, tasks and customer records into one workspace so teams can automate operations and deliver without manual follow-up.',
   applicationName: 'Lumyn Flow',
   generator: 'Lumyn Technologies',
+  keywords: [
+    'workflow automation',
+    'business operations',
+    'approvals',
+    'task management',
+    'form builder',
+    'team collaboration',
+  ],
+  category: 'productivity',
+  authors: [{ name: 'Lumyn Technologies' }],
+  creator: 'Lumyn Technologies',
+  publisher: 'Lumyn Technologies',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Lumyn Flow',
+    title: 'Lumyn Flow | Workflow automation and operations for teams',
+    description:
+      'One workspace for requests, approvals, tasks and customers. Automate your operations and scale delivery.',
+    url: '/',
+    images: [
+      {
+        url: '/og.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Lumyn Flow',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Lumyn Flow | Workflow automation and operations for teams',
+    description:
+      'One workspace for requests, approvals, tasks and customers. Automate your operations.',
+    images: ['/og.svg'],
+  },
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },

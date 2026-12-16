@@ -6,6 +6,7 @@ import { AuthForm } from '@/components/auth/auth-form'
 export const metadata: Metadata = {
   title: 'Sign in | Lumyn Flow',
   description: 'Sign in to your Lumyn Flow workspace.',
+  robots: { index: false, follow: false },
 }
 
 export default async function SignInPage() {

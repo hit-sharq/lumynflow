@@ -12,9 +12,10 @@ import { TrustSection } from '@/components/marketing/trust-section'
 import { UseCasesSection } from '@/components/marketing/use-cases-section'
 
 export const metadata: Metadata = {
-  title: 'Lumyn Flow | Workflow automation for business teams',
+  title: 'Lumyn Flow | Workflow automation and operations for teams',
   description:
-    'Bring workflows, tasks, approvals and business operations together in one intelligent workspace. Start free.',
+    'One workspace for requests, approvals, tasks and customer records. Automate your operations and scale delivery.',
+  alternates: { canonical: '/' },
 }
 
 export default function HomePage() {
