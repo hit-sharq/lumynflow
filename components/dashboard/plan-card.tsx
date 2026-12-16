@@ -16,7 +16,7 @@ export function PlanCard() {
   if (!workspace) return null
 
   return (
-    <Card className="overflow-hidden">
+    <Card elevated className="dash-enter dash-card-hover overflow-hidden">
       <div
         aria-hidden
         className="h-1 w-full bg-linear-to-r from-brand via-chart-3 to-chart-4"

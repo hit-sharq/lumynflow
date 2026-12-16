@@ -20,7 +20,7 @@ const AUDIENCES = [
 
 export function TrustSection() {
   return (
-    <section aria-labelledby="trust-heading" className="border-y border-border bg-muted/40">
+    <section aria-labelledby="trust-heading" className="dash-enter border-y border-border bg-muted/40">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <h2 id="trust-heading" className="text-balance text-3xl font-semibold tracking-tight text-foreground">

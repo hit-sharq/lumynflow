@@ -141,6 +141,54 @@
   }
 }
 
+@keyframes dash-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dash-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dash-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dash-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-enter,
+  .dash-float,
+  .dash-pulse {
+    animation: none !important;
+  }
+}
+
 @layer components {
   .hero-backdrop {
     background-image: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-end) 100%);
@@ -250,6 +298,44 @@
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.01em;
+}
+
+/* Entrance and ambient animation utilities */
+.dash-enter {
+  animation: dash-rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dash-enter[data-delay='1'] {
+  animation-delay: 0.05s;
+}
+.dash-enter[data-delay='2'] {
+  animation-delay: 0.1s;
+}
+.dash-enter[data-delay='3'] {
+  animation-delay: 0.15s;
+}
+.dash-enter[data-delay='4'] {
+  animation-delay: 0.2s;
+}
+.dash-enter[data-delay='5'] {
+  animation-delay: 0.25s;
+}
+
+.dash-float {
+  animation: dash-float 6s ease-in-out infinite;
+}
+
+.dash-pulse {
+  animation: dash-pulse-soft 4s ease-in-out infinite;
+}
+
+.dash-card-hover {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.dash-card-hover:hover {
+  transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {

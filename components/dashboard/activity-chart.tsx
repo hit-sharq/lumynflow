@@ -55,7 +55,7 @@ export function ActivityChart() {
   }, [series])
 
   return (
-    <Card elevated className="h-full">
+    <Card elevated className="dash-enter dash-card-hover h-full">
       <CardHeader className="flex-row items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
           <CardTitle>Workflow performance</CardTitle>

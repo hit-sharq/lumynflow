@@ -47,11 +47,12 @@ type StatCardProps = {
   tone: Tone
   spark: number[]
   href: string
+  delay?: 1 | 2 | 3 | 4 | 5
 }
 
-function StatCard({ label, value, hint, icon: Icon, tone, spark, href }: StatCardProps) {
+function StatCard({ label, value, hint, icon: Icon, tone, spark, href, delay }: StatCardProps) {
   return (
-    <Card elevated className="group relative overflow-hidden">
+    <Card elevated className="dash-enter dash-card-hover group relative overflow-hidden" data-delay={delay}>
       <div
         aria-hidden
         className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-current opacity-[0.03] blur-2xl"
@@ -118,6 +119,7 @@ export function StatCards() {
         tone="brand"
         spark={totals.workflows}
         href="/workflows"
+        delay={1}
       />
       <StatCard
         label="Active workflows"
@@ -129,6 +131,16 @@ export function StatCards() {
         href="/workflows"
       />
       <StatCard
+        label="Active workflows"
+        value={activeWorkflows}
+        hint="Running for your team right now"
+        icon={Play}
+        tone="success"
+        spark={totals.active}
+        href="/workflows"
+        delay={2}
+      />
+      <StatCard
         label="Pending tasks"
         value={pendingTasks}
         hint={`${overdueTasks} overdue · ${pendingTasks - overdueTasks} due soon`}
@@ -136,6 +148,7 @@ export function StatCards() {
         tone="warning"
         spark={totals.tasks}
         href="/tasks"
+        delay={3}
       />
       <StatCard
         label="Form submissions"
@@ -145,6 +158,7 @@ export function StatCards() {
         tone="info"
         spark={totals.submissions}
         href="/submissions"
+        delay={4}
       />
     </section>
   )

@@ -27,7 +27,7 @@ const USE_CASES = [
 
 export function UseCasesSection() {
   return (
-    <section id="use-cases" aria-labelledby="use-cases-heading" className="border-t border-border bg-muted/40">
+    <section id="use-cases" aria-labelledby="use-cases-heading" className="dash-enter border-t border-border bg-muted/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-medium text-primary">Use cases</p>

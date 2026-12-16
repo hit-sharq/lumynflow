@@ -47,7 +47,7 @@ export function PricingSection() {
   const [cycle, setCycle] = useState<BillingCycle>('monthly')
 
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="pricing" aria-labelledby="pricing-heading" className="dash-enter mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-medium text-primary">Pricing</p>
         <h2 id="pricing-heading" className="mt-2 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -78,11 +78,9 @@ export function PricingSection() {
         {PRICING_PLANS.map((plan) => (
           <li key={plan.id} className="flex">
             <Card
-              className={
-                plan.recommended
-                  ? 'flex w-full flex-col gap-6 border-primary p-6 ring-2 ring-primary'
-                  : 'flex w-full flex-col gap-6 p-6'
-              }
+              className={`dash-enter dash-card-hover flex w-full flex-col gap-6 p-6 ${
+                plan.recommended ? 'border-primary ring-2 ring-primary' : ''
+              }`}
             >
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">

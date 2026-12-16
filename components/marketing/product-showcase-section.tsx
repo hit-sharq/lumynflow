@@ -33,7 +33,7 @@ function MockRow({ children }: { children: React.ReactNode }) {
 
 export function ProductShowcaseSection() {
   return (
-    <section id="product" aria-labelledby="product-heading" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="product" aria-labelledby="product-heading" className="dash-enter mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-medium text-primary">The product</p>
         <h2 id="product-heading" className="mt-2 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">

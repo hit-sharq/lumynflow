@@ -58,7 +58,7 @@ export function MyTasksCard() {
   const progress = mine.length === 0 ? 0 : Math.round((completedCount / (mine.length + completedCount)) * 100)
 
   return (
-    <Card elevated className="flex h-full flex-col">
+    <Card elevated className="dash-enter dash-card-hover flex h-full flex-col">
       <CardHeader className="flex-row items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <CardTitle>My tasks</CardTitle>

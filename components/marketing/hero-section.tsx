@@ -41,7 +41,7 @@ export function HeroSection() {
       </div>
 
       <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-        <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-2xl shadow-black/30 backdrop-blur-sm">
+        <div className="dash-float overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-2xl shadow-black/30 backdrop-blur-sm">
           <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
             <span aria-hidden className="size-2.5 rounded-full bg-red-400/80" />
             <span aria-hidden className="size-2.5 rounded-full bg-amber-300/80" />

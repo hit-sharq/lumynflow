@@ -40,7 +40,7 @@ const FAQS = [
 
 export function FaqSection() {
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="border-t border-border bg-muted/40">
+    <section id="faq" aria-labelledby="faq-heading" className="dash-enter border-t border-border bg-muted/40">
       <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
         <div className="text-center">
           <p className="text-sm font-medium text-primary">FAQ</p>

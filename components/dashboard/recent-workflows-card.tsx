@@ -31,7 +31,7 @@ export function RecentWorkflowsCard() {
     .slice(0, MAX_VISIBLE_WORKFLOWS)
 
   return (
-    <Card elevated className="flex h-full flex-col">
+    <Card elevated className="dash-enter dash-card-hover flex h-full flex-col">
       <CardHeader className="flex-row items-center justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <CardTitle>Recent workflows</CardTitle>

@@ -27,9 +27,9 @@ export function HeroBanner() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-brand to-sidebar text-brand-foreground shadow-lg shadow-brand/10"
+      className="relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-3xl bg-linear-to-br from-brand to-sidebar text-brand-foreground shadow-lg shadow-brand/10 lg:flex-row"
     >
-      <div aria-hidden className="dash-grid absolute inset-0 opacity-60" />
+      <div aria-hidden className="dash-grid absolute inset-0 animate-[dash-fade-in_0.8s_ease-out] opacity-60" />
       <div aria-hidden className="dash-sheen absolute inset-0" />
       <div aria-hidden className="dash-glow absolute -left-24 -top-24 size-72 bg-brand/70" style={{ background: 'color-mix(in oklch, var(--brand) 60%, transparent)' }} />
       <div aria-hidden className={cn('dash-glow absolute -bottom-32 right-10 size-80', GLOW_B)} />
@@ -87,7 +87,7 @@ export function HeroBanner() {
         </div>
 
         <div className="relative flex shrink-0 items-center justify-center lg:justify-end" aria-hidden>
-          <div className="flex size-52 flex-col items-center justify-center gap-4 rounded-3xl border border-brand-foreground/15 bg-brand-foreground/10 p-6 backdrop-blur-md sm:size-56">
+          <div className="dash-float flex size-52 flex-col items-center justify-center gap-4 rounded-3xl border border-brand-foreground/15 bg-brand-foreground/10 p-6 backdrop-blur-md sm:size-56">
             <span className="dash-avatar bg-brand-foreground/15 text-brand-foreground" style={{ fontSize: '1.25rem' }}>
               {getInitials(members.find((member) => member.id === CURRENT_USER_ID)?.name ?? 'User')}
             </span>
