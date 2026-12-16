@@ -23,6 +23,11 @@ export const POST = withApiHandler(async (request: Request) => {
   const { userId } = await auth()
   if (!userId) return jsonError('You must be signed in to choose a plan.', 401)
 
+  const userEmail = await emailForUser(userId)
+  if (!userEmail || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(userEmail)) {
+    return jsonError('Could not determine a valid email for your account. Please update your profile and try again.', 400)
+  }
+
   const body = (await request.json().catch(() => null)) as
     | { planId?: string; cycle?: 'monthly' | 'annual' }
     | null
@@ -71,7 +76,7 @@ export const POST = withApiHandler(async (request: Request) => {
   const reference = `lumyn_${workspace.id}_${Date.now()}`
 
   const session = await initializeTransaction({
-    email: await emailForUser(userId),
+    email: userEmail,
     amountKes,
     reference,
     callbackUrl: `${appUrl()}/billing?status=success`,
@@ -99,8 +104,16 @@ export const POST = withApiHandler(async (request: Request) => {
 })
 
 async function emailForUser(userId: string): Promise<string> {
-  // Prefer the workspace owner's email. Swap for a Clerk user lookup if you
-  // have a reliable userId -> email mapping (e.g. Clerk public metadata).
-  const member = await prisma.member.findFirst({ where: { role: 'owner' } })
-  return member?.email ?? ''
+  // Prefer the signed-in user's email from Clerk.
+  try {
+    const { clerkClient } = await import('@clerk/nextjs/server')
+    const client = await clerkClient()
+    const user = await client.users.getUser(userId)
+    const email = user?.primaryEmailAddress?.emailAddress
+    if (email) return email
+  } catch (error) {
+    console.error('[checkout] failed to fetch user email', error)
+  }
+  // Last-resort: a configured admin/contact email so Paystack always gets a valid one.
+  return process.env.BILLING_CONTACT_EMAIL || ''
 }
