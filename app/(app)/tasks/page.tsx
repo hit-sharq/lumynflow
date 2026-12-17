@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useTasks } from '@/lib/store'
 import { useMembers } from '@/lib/store'
+import { PageHeader } from '@/components/shared/page-header'
 import { PRIORITY_LABELS, TASK_STATUS_LABELS, formatDate } from '@/lib/format'
 import type { Priority, Task, TaskStatus } from '@/lib/types'
 
@@ -103,10 +104,11 @@ export default function TasksPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">Tasks</h1>
-        <p className="text-sm text-muted-foreground">Track and move tasks through their workflow.</p>
-      </div>
+      <PageHeader
+        eyebrow="Execution"
+        title="Tasks"
+        description="Track and move tasks through their workflow."
+      />
 
       <Card>
         <CardHeader>

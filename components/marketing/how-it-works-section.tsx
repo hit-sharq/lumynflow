@@ -22,10 +22,19 @@ export function HowItWorksSection() {
           From first login to automated operations in three steps
         </h2>
       </div>
-      <ol className="mt-14 grid gap-8 md:grid-cols-3">
+      <ol className="mt-14 grid gap-6 md:grid-cols-3">
         {STEPS.map((step, index) => (
-          <li key={step.title} className="flex flex-col gap-4 border-t-2 border-primary pt-6">
-            <span className="text-sm font-semibold text-primary">Step {index + 1}</span>
+          <li
+            key={step.title}
+            className="dash-card-hover surface-card relative flex flex-col gap-3 rounded-2xl border border-border p-6 pt-8"
+          >
+            <span
+              aria-hidden
+              className="absolute -top-5 left-6 flex size-10 items-center justify-center rounded-full bg-primary text-lg font-semibold text-primary-foreground shadow-lg shadow-primary/25"
+            >
+              {index + 1}
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">Step {index + 1}</span>
             <h3 className="text-lg font-semibold text-foreground">{step.title}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
           </li>

@@ -65,6 +65,12 @@ export function GlobalSearch({ className }: { className?: string }) {
       }}
     >
       <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+      <kbd
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded-md border border-border bg-muted px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground"
+      >
+        ⌘K
+      </kbd>
       <Input
         type="search"
         aria-label="Search workflows, forms and pages"
@@ -87,7 +93,7 @@ export function GlobalSearch({ className }: { className?: string }) {
             router.push(destination)
           }
         }}
-        className="h-9 border-border/70 bg-card/80 pl-9 shadow-sm backdrop-blur transition-shadow focus-visible:border-ring/60 focus-visible:ring-ring/30"
+        className="h-9 border-border/70 bg-card/80 pr-12 pl-9 shadow-sm backdrop-blur transition-shadow focus-visible:border-ring/60 focus-visible:ring-ring/30"
       />
 
       {showResults && (

@@ -102,3 +102,16 @@ export function annualPriceKes(monthlyPriceKes: number) {
 export function formatKes(amount: number) {
   return `KES ${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`
 }
+
+/**
+ * Client-side live pricing: fetches the admin-managed prices from the DB and
+ * falls back to the static defaults. Returns prices keyed by plan id plus a
+ * refresh function.
+ */
+export type LivePrices = Record<string, number>
+
+export function defaultPriceMap(): LivePrices {
+  return Object.fromEntries(
+    PRICING_PLANS.filter((p) => p.monthlyPriceKes !== null).map((p) => [p.id, p.monthlyPriceKes as number]),
+  )
+}

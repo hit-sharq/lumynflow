@@ -37,7 +37,14 @@ export function UseCasesSection() {
         </div>
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {USE_CASES.map((useCase) => (
-            <li key={useCase.title} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-6">
+            <li
+              key={useCase.title}
+              className="dash-card-hover surface-card relative flex flex-col gap-2 rounded-2xl border border-border p-6 pl-8"
+            >
+              <span
+                aria-hidden
+                className="absolute left-4 top-6 size-2 rounded-full bg-primary/60 ring-4 ring-primary/10"
+              />
               <h3 className="text-base font-semibold text-foreground">{useCase.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{useCase.description}</p>
             </li>

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { useTasks } from '@/lib/store'
+import { useIsAdmin } from '@/components/shared/use-is-admin'
 import { cn } from '@/lib/utils'
 import { isNavItemActive, NAV_SECTIONS, type NavBadge } from './nav-config'
 import { WorkspaceSwitcher } from './workspace-switcher'
@@ -23,6 +24,7 @@ function getBadgeLabel(badge: NavBadge, openTaskCount: number) {
 export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: SidebarProps) {
   const pathname = usePathname()
   const { tasks } = useTasks()
+  const isAdminRole = useIsAdmin()
   const openTaskCount = tasks.filter((task) => task.status !== 'done').length
 
   return (
@@ -66,7 +68,7 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: Si
       </div>
 
       <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 pb-4">
-        {NAV_SECTIONS.map((section) => (
+        {NAV_SECTIONS.filter((section) => !section.adminOnly || isAdminRole).map((section) => (
           <div key={section.label} className="mt-4 first:mt-2">
             {collapsed ? (
               <div className="mx-auto mb-2 h-px w-6 bg-sidebar-border" aria-hidden />
@@ -90,15 +92,18 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onNavigate }: Si
                       className={cn(
                         'group relative flex h-9 items-center gap-3 rounded-lg px-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring',
                         active
-                          ? 'bg-sidebar-primary text-sidebar-primary-foreground shadow-sm'
+                          ? 'bg-linear-to-r from-sidebar-primary to-brand text-sidebar-primary-foreground shadow-md shadow-brand/25'
                           : 'text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
                         collapsed && 'justify-center px-0',
                       )}
                     >
-                      {active && !collapsed && (
+                      {active && (
                         <span
                           aria-hidden
-                          className="absolute -left-3 size-1 rounded-full bg-brand"
+                          className={cn(
+                            'absolute top-1/2 size-1 -translate-y-1/2 rounded-full bg-brand',
+                            collapsed ? '-left-1' : '-left-3',
+                          )}
                         />
                       )}
                       <Icon

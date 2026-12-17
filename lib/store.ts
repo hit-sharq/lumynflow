@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react'
 import useSWR from 'swr'
 import { createId } from '@/lib/format'
 import { CURRENT_USER_ID } from '@/lib/constants'
+import { useCurrentUser } from '@/components/shared/use-current-user'
 import type {
   Customer,
   FormDefinition,
@@ -111,6 +112,7 @@ export type NewWorkflowInput = {
 
 export function useWorkflows() {
   const { items: workflows, update } = useCollection<Workflow>(KEYS.workflows, 'workflows')
+  const { userId } = useCurrentUser()
 
   const createWorkflow = useCallback(
     (input: NewWorkflowInput) => {
@@ -119,7 +121,7 @@ export function useWorkflows() {
         name: input.name,
         description: input.description,
         status: 'draft',
-        ownerId: CURRENT_USER_ID,
+        ownerId: userId ?? CURRENT_USER_ID,
         updatedAt: new Date().toISOString(),
         executions: 0,
         completionRate: 0,
@@ -185,6 +187,7 @@ export type NewTaskInput = {
 
 export function useTasks() {
   const { items: tasks, update } = useCollection<Task>(KEYS.tasks, 'tasks')
+  const { userId } = useCurrentUser()
 
   const createTask = useCallback(
     (input: NewTaskInput) => {
@@ -227,7 +230,7 @@ export function useTasks() {
           item.id === id
             ? {
                 ...item,
-                comments: [...item.comments, { id: createId('c'), authorId: CURRENT_USER_ID, body, createdAt: new Date().toISOString() }],
+                comments: [...item.comments, { id: createId('c'), authorId: userId ?? CURRENT_USER_ID, body, createdAt: new Date().toISOString() }],
               }
             : item,
         ),

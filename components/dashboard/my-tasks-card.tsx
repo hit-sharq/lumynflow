@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
+import { useCurrentUser } from '@/components/shared/use-current-user'
 import { CURRENT_USER_ID } from '@/lib/constants'
 import { formatDate, PRIORITY_LABELS, TASK_STATUS_LABELS } from '@/lib/format'
 import { useTasks } from '@/lib/store'
@@ -40,10 +41,12 @@ function isOverdue(dueDate: string, status: TaskStatus) {
 
 export function MyTasksCard() {
   const { tasks, moveTask } = useTasks()
+  const { userId } = useCurrentUser()
+  const currentUserId = userId ?? CURRENT_USER_ID
   const [filter, setFilter] = useState<'all' | 'active' | 'overdue'>('all')
 
   const mine = tasks
-    .filter((task) => task.assigneeId === CURRENT_USER_ID && task.status !== 'done')
+    .filter((task) => task.assigneeId === currentUserId && task.status !== 'done')
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
 
   const visible = mine.filter((task) => {
@@ -53,7 +56,7 @@ export function MyTasksCard() {
   })
 
   const completedCount = tasks.filter(
-    (task) => task.assigneeId === CURRENT_USER_ID && task.status === 'done',
+    (task) => task.assigneeId === currentUserId && task.status === 'done',
   ).length
   const progress = mine.length === 0 ? 0 : Math.round((completedCount / (mine.length + completedCount)) * 100)
 

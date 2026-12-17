@@ -26,6 +26,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           collapsed ? 'w-18' : 'w-64',
         )}
       >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-sidebar-primary/30 to-transparent"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 w-px bg-linear-to-b from-transparent via-brand/40 to-transparent"
+        />
         <Sidebar collapsed={collapsed} onToggleCollapsed={() => setCollapsed((value) => !value)} />
       </aside>
 
@@ -36,8 +44,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
       >
         <TopBar onOpenNavigation={() => setMobileOpen(true)} />
-        <main id="main" className="min-w-0 flex-1">
-          {children}
+        <main id="main" className="relative min-w-0 flex-1 overflow-x-hidden bg-background">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-brand/5 to-transparent"
+          />
+          <div className="relative">{children}</div>
         </main>
       </div>
 

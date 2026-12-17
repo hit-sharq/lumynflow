@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { generateWorkflowDraft, EXAMPLE_PROMPTS } from '@/lib/workflow-generator'
 import { useWorkflows } from '@/lib/store'
+import { PageHeader } from '@/components/shared/page-header'
 import type { WorkflowDraft } from '@/lib/workflow-generator'
 
 export default function AiAssistantPage() {
@@ -35,10 +36,11 @@ export default function AiAssistantPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">Workflow Templates</h1>
-        <p className="text-sm text-muted-foreground">Start from a template for your process and edit every step.</p>
-      </div>
+      <PageHeader
+        eyebrow="Get started"
+        title="Workflow Templates"
+        description="Start from a template for your process and edit every step."
+      />
 
       <Card>
         <CardHeader>

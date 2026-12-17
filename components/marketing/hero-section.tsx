@@ -15,9 +15,11 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:pb-28"
+      className="relative mx-auto grid w-full max-w-6xl items-center gap-12 overflow-visible px-4 pb-24 pt-10 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:pb-32"
     >
-      <div className="flex flex-col items-start gap-6">
+      <div aria-hidden className="dash-glow -left-24 top-0 size-72 bg-chart-1/40" />
+      <div aria-hidden className="dash-glow right-0 top-1/3 size-80 bg-chart-3/30" />
+      <div className="relative z-10 flex flex-col items-start gap-6">
         <h1
           id="hero-heading"
           className="text-balance text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl"
@@ -40,8 +42,8 @@ export function HeroSection() {
         </p>
       </div>
 
-      <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-        <div className="dash-float overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-2xl shadow-black/30 backdrop-blur-sm">
+      <div className="relative mx-auto mt-16 w-full max-w-md px-4 pb-10 sm:px-6 lg:mx-0 lg:mt-0 lg:max-w-2xl lg:px-0 lg:pb-24">
+        <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-2xl shadow-black/30 backdrop-blur-sm lg:mx-auto lg:max-w-sm">
           <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
             <span aria-hidden className="size-2.5 rounded-full bg-red-400/80" />
             <span aria-hidden className="size-2.5 rounded-full bg-amber-300/80" />
@@ -91,7 +93,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="absolute right-0 top-8 w-56 rounded-2xl bg-card p-4 text-card-foreground shadow-xl sm:w-64">
+        <div className="dash-card-hover absolute -top-20 right-0 hidden w-48 rounded-2xl border border-border bg-card/95 p-4 text-card-foreground shadow-xl backdrop-blur sm:block">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-semibold">Workflow runs</p>
             <p className="text-sm text-muted-foreground">This week</p>
@@ -108,14 +110,14 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="absolute -left-4 top-1/2 hidden w-28 flex-col items-center gap-1 rounded-2xl bg-card/95 px-3 py-4 text-center text-card-foreground shadow-xl backdrop-blur sm:flex">
+        <div className="dash-card-hover absolute -left-12 top-16 hidden w-28 flex-col items-center gap-1 rounded-2xl border border-border bg-card/95 px-3 py-4 text-center text-card-foreground shadow-xl backdrop-blur sm:flex">
           <CalendarDays aria-hidden className="size-4 text-chart-1" />
           <p className="text-3xl font-semibold leading-none">23</p>
           <p className="text-sm uppercase tracking-widest text-muted-foreground">Jun</p>
           <p className="mt-1 text-sm font-medium">4 approvals due</p>
         </div>
 
-        <div className="absolute -bottom-6 right-4 hidden w-44 rounded-2xl bg-foreground p-4 text-background shadow-xl sm:block">
+        <div className="dash-card-hover absolute -bottom-14 left-8 hidden w-44 rounded-2xl bg-foreground p-4 text-background shadow-xl sm:block">
           <p className="text-sm font-semibold">Steps complete</p>
           <div className="relative mx-auto mt-3 size-28">
             <svg viewBox="0 0 120 120" aria-hidden className="size-full -rotate-90">

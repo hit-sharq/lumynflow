@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { buttonVariants } from '@/components/ui/button'
 import { CURRENT_USER_ID } from '@/lib/constants'
+import { useCurrentUser } from '@/components/shared/use-current-user'
 import { getInitials } from '@/lib/format'
 import { useMembers, useNotifications, useTasks, useWorkflows } from '@/lib/store'
 import { cn } from '@/lib/utils'
@@ -14,12 +15,14 @@ export function HeroBanner() {
   const { workflows } = useWorkflows()
   const { tasks } = useTasks()
   const { notifications } = useNotifications()
+  const { userId } = useCurrentUser()
+  const currentUserId = userId ?? CURRENT_USER_ID
   const [noticeDismissed, setNoticeDismissed] = useState(false)
 
-  const firstName = members.find((member) => member.id === CURRENT_USER_ID)?.name.split(' ')[0] ?? 'there'
-  const ownerCount = workflows.filter((workflow) => workflow.ownerId === CURRENT_USER_ID).length
+  const firstName = members.find((member) => member.id === currentUserId)?.name.split(' ')[0] ?? 'there'
+  const ownerCount = workflows.filter((workflow) => workflow.ownerId === currentUserId).length
   const activeCount = workflows.filter((workflow) => workflow.status === 'active').length
-  const openTasks = tasks.filter((task) => task.assigneeId === CURRENT_USER_ID && task.status !== 'done').length
+  const openTasks = tasks.filter((task) => task.assigneeId === currentUserId && task.status !== 'done').length
   const unread = notifications.filter((notification) => !notification.read).length
 
   const pausePercent = workflows.length === 0 ? 0 : Math.round(((activeCount + ownerCount) / (workflows.length * 2)) * 100)
@@ -52,8 +55,8 @@ export function HeroBanner() {
           <div className="flex flex-col gap-3">
             <p className="text-sm font-medium text-brand-foreground/75">Welcome back, {firstName}</p>
             <h2 id="hero-title" className="max-w-xl text-balance text-3xl leading-[1.1] font-semibold tracking-tight sm:text-4xl xl:text-[2.6rem]">
-              {ownerCount > 0
-                ? `You're running ${ownerCount} workflow${ownerCount === 1 ? '' : 's'} — keep momentum today.`
+              {workflows.length > 0
+                ? `Your team is running ${activeCount} of ${workflows.length} workflow${workflows.length === 1 ? '' : 's'} — keep momentum today.`
                 : 'Ready to automate your first workflow?'}
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-pretty text-brand-foreground/75 sm:text-base">
@@ -104,10 +107,10 @@ export function HeroBanner() {
             </div>
             <div className="flex items-center gap-2 border-t border-brand-foreground/15 pt-3 text-xs text-brand-foreground/75">
               <span className="dash-avatar bg-brand-foreground/20 text-brand-foreground" style={{ fontSize: '0.625rem' }}>
-                {getInitials(members.find((member) => member.id === CURRENT_USER_ID)?.name ?? 'U')}
+                {getInitials(members.find((member) => member.id === currentUserId)?.name ?? 'U')}
               </span>
               <span>
-                {members.find((member) => member.id === CURRENT_USER_ID)?.name.split(' ')[0] ?? 'You'} · workspace
+                {members.find((member) => member.id === currentUserId)?.name.split(' ')[0] ?? 'You'} · workspace
               </span>
             </div>
           </div>

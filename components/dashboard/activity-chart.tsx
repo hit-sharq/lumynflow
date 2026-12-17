@@ -84,7 +84,7 @@ export function ActivityChart() {
           ))}
         </ul>
 
-        <ChartContainer config={CHART_CONFIG} className="h-auto w-full px-(--card-spacing) pb-(--card-spacing)">
+        <ChartContainer config={CHART_CONFIG} className="aspect-auto h-72 w-full px-(--card-spacing) pb-(--card-spacing)">
           <LineChart data={series} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" />
             <XAxis

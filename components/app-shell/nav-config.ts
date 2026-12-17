@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  Building2,
   Contact,
   CreditCard,
   FileText,
@@ -26,6 +27,8 @@ export type NavItem = {
 export type NavSection = {
   label: string
   items: NavItem[]
+  /** Sections only visible to admins (owner/admin roles). */
+  adminOnly?: boolean
 }
 
 export const NAV_SECTIONS: NavSection[] = [
@@ -47,6 +50,15 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: '/analytics', label: 'Analytics', icon: BarChart3 },
       { href: '/integrations', label: 'Integrations', icon: Plug },
       { href: '/templates', label: 'Templates', icon: Workflow, badge: 'new' },
+    ],
+  },
+  {
+    label: 'Admin',
+    adminOnly: true,
+    items: [
+      { href: '/admin', label: 'Admin overview', icon: LayoutDashboard },
+      { href: '/admin/workspaces', label: 'Workspaces', icon: Building2 },
+      { href: '/admin/pricing', label: 'Pricing', icon: CreditCard },
     ],
   },
   {

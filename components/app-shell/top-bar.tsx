@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Menu } from 'lucide-react'
+import { ChevronRight, Menu } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { findNavItem } from './nav-config'
@@ -25,14 +25,17 @@ export function TopBar({ onOpenNavigation }: { onOpenNavigation: () => void }) {
         <Menu aria-hidden />
       </Button>
 
-      <div className="hidden min-w-0 items-baseline gap-2 md:flex">
-        <Link href="/dashboard" className="text-sm font-semibold tracking-tight">
+      <div className="hidden min-w-0 items-center gap-2 md:flex">
+        <Link
+          href="/dashboard"
+          className="rounded-md text-sm font-semibold tracking-tight outline-none transition-colors hover:text-brand focus-visible:ring-2 focus-visible:ring-ring"
+        >
           Lumyn Flow
         </Link>
-        <span className="text-muted-foreground/30" aria-hidden>
-          /
+        <ChevronRight className="size-3.5 text-muted-foreground/40" aria-hidden />
+        <span className="truncate text-sm text-muted-foreground" aria-current="page">
+          {currentLabel}
         </span>
-        <span className="truncate text-sm text-muted-foreground">{currentLabel}</span>
       </div>
 
       <div className="ml-auto hidden min-w-0 flex-1 justify-end md:flex lg:pl-6">

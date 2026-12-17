@@ -32,8 +32,13 @@ export function TrustSection() {
         </div>
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {AUDIENCES.map((audience) => (
-            <li key={audience.title} className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6">
-              <audience.icon aria-hidden className="size-6 text-primary" />
+            <li
+              key={audience.title}
+              className="dash-card-hover surface-card flex flex-col gap-3 rounded-2xl border border-border p-6"
+            >
+              <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <audience.icon aria-hidden className="size-5" />
+              </span>
               <h3 className="text-lg font-semibold text-foreground">{audience.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{audience.description}</p>
             </li>

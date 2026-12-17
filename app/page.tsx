@@ -28,7 +28,7 @@ export default function HomePage() {
         Skip to content
       </a>
       <main id="main-content" className="flex flex-1 flex-col">
-        <div className="hero-backdrop text-white">
+        <div className="hero-backdrop overflow-hidden text-white">
           <SiteHeader />
           <HeroSection />
         </div>

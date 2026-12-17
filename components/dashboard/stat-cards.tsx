@@ -1,10 +1,12 @@
 'use client'
 
-import { ArrowUpRight, CircleCheck, FileText, Play, Workflow, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, CircleCheck, FileText, Play, TrendingUp, Workflow, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import { Card, CardContent } from '@/components/ui/card'
+import { useCurrentUser } from '@/components/shared/use-current-user'
 import { CURRENT_USER_ID } from '@/lib/constants'
 import { useSubmissions, useTasks, useWorkflows } from '@/lib/store'
+import { useCountUp } from './use-count-up'
 import { cn } from '@/lib/utils'
 
 type Tone = 'brand' | 'success' | 'warning' | 'info'
@@ -51,6 +53,10 @@ type StatCardProps = {
 }
 
 function StatCard({ label, value, hint, icon: Icon, tone, spark, href, delay }: StatCardProps) {
+  const count = useCountUp(value)
+  const trendUp = spark[spark.length - 1] >= spark[0]
+  const delta = spark[spark.length - 1] - spark[0]
+
   return (
     <Card elevated className="dash-enter dash-card-hover group relative overflow-hidden" data-delay={delay}>
       <div
@@ -62,17 +68,33 @@ function StatCard({ label, value, hint, icon: Icon, tone, spark, href, delay }: 
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-current opacity-[0.04] blur-2xl"
+        className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-current opacity-[0.05] blur-2xl transition-opacity duration-300 group-hover:opacity-[0.1]"
       />
       <CardContent className="flex h-full flex-col gap-3 py-5">
         <div className="flex items-start justify-between gap-2">
-          <span className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl', TONE_CLASSES[tone])}>
+          <span
+            className={cn(
+              'relative flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110',
+              TONE_CLASSES[tone],
+            )}
+          >
+            <span aria-hidden className="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/20" />
             <Icon className="size-5" aria-hidden />
+          </span>
+          <span
+            className={cn(
+              'dash-chip tabular-nums',
+              trendUp ? 'bg-success/15 text-success-foreground' : 'bg-muted text-muted-foreground',
+            )}
+          >
+            <TrendingUp aria-hidden className={cn('size-3', !trendUp && 'rotate-180')} />
+            {delta > 0 ? '+' : ''}
+            {delta}
           </span>
           <Link
             href={href}
             aria-label={`View ${label.toLowerCase()}`}
-            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-muted-foreground opacity-100 transition-opacity focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring sm:opacity-0 sm:group-hover:opacity-100"
+            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-muted-foreground opacity-100 transition-opacity focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring sm:absolute sm:right-3 sm:top-3 sm:opacity-0 sm:group-hover:opacity-100"
           >
             View
             <ArrowUpRight className="size-3.5" aria-hidden />
@@ -82,7 +104,7 @@ function StatCard({ label, value, hint, icon: Icon, tone, spark, href, delay }: 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="text-sm leading-snug font-medium text-muted-foreground">{label}</p>
           <div className="flex items-end justify-between gap-2">
-            <span className="text-4xl font-semibold tabular-nums leading-none tracking-tight">{value}</span>
+            <span className="text-4xl font-semibold tabular-nums leading-none tracking-tight">{count}</span>
             <Sparkline values={spark} className="text-current text-muted-foreground/50" />
           </div>
           <p className="text-xs leading-snug text-muted-foreground">{hint}</p>
@@ -104,6 +126,9 @@ export function StatCards() {
   const { tasks } = useTasks()
   const { submissions } = useSubmissions()
 
+  const { userId } = useCurrentUser()
+  const currentUserId = userId ?? CURRENT_USER_ID
+
   const activeWorkflows = workflows.filter((workflow) => workflow.status === 'active').length
   const pendingTasks = tasks.filter((task) => task.status !== 'done').length
   const overdueTasks = tasks.filter(
@@ -111,7 +136,7 @@ export function StatCards() {
   ).length
   const newSubmissions = submissions.filter((submission) => submission.status === 'new').length
   const mine = tasks.filter(
-    (task) => task.assigneeId === CURRENT_USER_ID && task.status !== 'done',
+    (task) => task.assigneeId === currentUserId && task.status !== 'done',
   ).length
 
   const totals = {
@@ -135,15 +160,6 @@ export function StatCards() {
         spark={totals.workflows}
         href="/workflows"
         delay={1}
-      />
-      <StatCard
-        label="Active workflows"
-        value={activeWorkflows}
-        hint="Running for your team right now"
-        icon={Play}
-        tone="success"
-        spark={totals.active}
-        href="/workflows"
       />
       <StatCard
         label="Active workflows"

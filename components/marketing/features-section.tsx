@@ -60,14 +60,19 @@ export function FeaturesSection() {
             Everything needed to run operations with less busywork
           </h2>
         </div>
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+        <ul className="dash-enter mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((feature) => (
-            <li key={feature.title} className="flex flex-col gap-3 bg-card p-6">
-              {feature.icon ? (
-                <feature.icon aria-hidden className="size-5 text-primary" />
-              ) : (
-                <BrandGlyph className="size-5" />
-              )}
+            <li
+              key={feature.title}
+              className="dash-card-hover surface-card group flex flex-col gap-3 rounded-2xl border border-border p-6"
+            >
+              <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                {feature.icon ? (
+                  <feature.icon aria-hidden className="size-5" />
+                ) : (
+                  <BrandGlyph className="size-5" />
+                )}
+              </span>
               <h3 className="text-base font-semibold text-foreground">{feature.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
             </li>

@@ -223,6 +223,14 @@ model ActivityEvent {
   actorId String
 }
 
+/// Editable subscription pricing, one row per plan. Admin-managed.
+model PlanPrice {
+  id              String   @id // plan id, e.g. "starter"
+  name            String
+  monthlyPriceKes Int
+  updatedAt       DateTime @updatedAt
+}
+
 enum SubscriptionStatus {
   INCOMPLETE
   ACTIVE

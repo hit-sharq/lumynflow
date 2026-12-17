@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     (process.env.SITE_URL || 'https://lumynflow.co.ke').replace(/\/$/, ''),
   ),
   title: {
-    default: 'Lumyn Flow | Workflow automation and operations for teams',
+    default: 'Workflow automation and operations for teams | Lumyn Flow',
     template: '%s | Lumyn Flow',
   },
   description:
@@ -66,11 +66,25 @@ export const metadata: Metadata = {
   },
 }
 
+// Runs before paint: resolves the stored theme (or the OS preference) and
+// applies it to <html> so there is no flash of the wrong theme.
+const THEME_APPLIER = `(() => {
+  try {
+    const stored = localStorage.getItem('lumyn-theme');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const dark = stored === 'dark' || (stored === null && systemDark);
+    document.documentElement.classList.toggle('dark', dark);
+  } catch {}
+})();`
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'light',
-  themeColor: '#f5f5f8',
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f5f5f8' },
+    { media: '(prefers-color-scheme: dark)', color: '#16161f' },
+  ],
 }
 
 export default function RootLayout({
@@ -86,6 +100,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} bg-background`}
       >
         <body className="font-sans antialiased" suppressHydrationWarning>
+          <script dangerouslySetInnerHTML={{ __html: THEME_APPLIER }} />
           <TooltipProvider>{children}</TooltipProvider>
         </body>
       </html>

@@ -1,6 +1,6 @@
 'use client'
 
-import { CreditCard, LifeBuoy, LogOut, Settings } from 'lucide-react'
+import { CreditCard, LifeBuoy, LogOut, Monitor, Moon, Settings, Sun } from 'lucide-react'
 import Link from 'next/link'
 import { useClerk, useUser } from '@clerk/nextjs'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -17,12 +17,17 @@ import {
 import { CURRENT_USER_ID } from '@/lib/constants'
 import { getInitials } from '@/lib/format'
 import { useMembers } from '@/lib/store'
+import { useCurrentUser } from '@/components/shared/use-current-user'
+import { useTheme } from '@/components/shared/use-theme'
 
 export function UserMenu() {
   const { signOut } = useClerk()
   const { user } = useUser()
   const { members } = useMembers()
-  const memberRecord = members.find((member) => member.id === CURRENT_USER_ID) ?? members[0]
+  const { userId } = useCurrentUser()
+  const { theme, setTheme } = useTheme()
+  const memberRecord =
+    members.find((member) => member.id === (userId ?? CURRENT_USER_ID)) ?? members[0]
 
   const name = user?.fullName ?? user?.firstName ?? memberRecord?.name
   const email =
@@ -67,6 +72,30 @@ export function UserMenu() {
           <LifeBuoy aria-hidden />
           Help &amp; support
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem
+            onClick={() => setTheme('light')}
+            className={theme === 'light' ? 'text-brand' : ''}
+          >
+            <Sun aria-hidden />
+            Light
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() => setTheme('dark')}
+            className={theme === 'dark' ? 'text-brand' : ''}
+          >
+            <Moon aria-hidden />
+            Dark
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() => setTheme('system')}
+            className={theme === 'system' ? 'text-brand' : ''}
+          >
+            <Monitor aria-hidden />
+            System
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleSignOut}>
           <LogOut aria-hidden />

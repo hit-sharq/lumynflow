@@ -13,31 +13,34 @@ import {
   PRICING_PLANS,
   type BillingCycle,
   type PricingPlan,
+  type LivePrices,
 } from '@/lib/pricing'
+import { useLivePricing } from '@/lib/use-live-pricing'
 
 const BILLING_OPTIONS: { value: BillingCycle; label: string }[] = [
   { value: 'monthly', label: 'Monthly' },
   { value: 'annual', label: `Annual (${ANNUAL_FREE_MONTHS} months free)` },
 ]
 
-function PlanPrice({ plan, cycle }: { plan: PricingPlan; cycle: BillingCycle }) {
-  if (plan.monthlyPriceKes === null) {
+function PlanPrice({ plan, cycle, prices }: { plan: PricingPlan; cycle: BillingCycle; prices: LivePrices }) {
+  const monthly = plan.monthlyPriceKes === null ? null : (prices[plan.id] ?? plan.monthlyPriceKes)
+  if (monthly === null) {
     return <p className="text-3xl font-semibold tracking-tight text-foreground">Custom</p>
   }
-  if (plan.monthlyPriceKes === 0) {
+  if (monthly === 0) {
     return <p className="text-3xl font-semibold tracking-tight text-foreground">KES 0</p>
   }
   if (cycle === 'annual') {
     return (
       <p className="flex items-baseline gap-1 text-3xl font-semibold tracking-tight text-foreground">
-        {formatKes(annualPriceKes(plan.monthlyPriceKes))}
+        {formatKes(annualPriceKes(monthly))}
         <span className="text-sm font-normal text-muted-foreground">/year</span>
       </p>
     )
   }
   return (
     <p className="flex items-baseline gap-1 text-3xl font-semibold tracking-tight text-foreground">
-      {formatKes(plan.monthlyPriceKes)}
+      {formatKes(monthly)}
       <span className="text-sm font-normal text-muted-foreground">/month</span>
     </p>
   )
@@ -45,6 +48,7 @@ function PlanPrice({ plan, cycle }: { plan: PricingPlan; cycle: BillingCycle }) 
 
 export function PricingSection() {
   const [cycle, setCycle] = useState<BillingCycle>('monthly')
+  const { prices } = useLivePricing()
 
   return (
     <section id="pricing" aria-labelledby="pricing-heading" className="dash-enter mx-auto max-w-6xl px-4 py-20 sm:px-6">
@@ -83,14 +87,14 @@ export function PricingSection() {
               }`}
             >
               <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-lg font-semibold text-foreground">{plan.name}</h3>
-                  {plan.recommended && <Badge>Recommended</Badge>}
+                  {plan.recommended && <Badge className="whitespace-nowrap">Recommended</Badge>}
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground">{plan.summary}</p>
               </div>
 
-              <PlanPrice plan={plan} cycle={cycle} />
+              <PlanPrice plan={plan} cycle={cycle} prices={prices} />
 
               <dl className="grid grid-cols-1 gap-2 rounded-lg bg-muted p-3 text-sm">
                 <div className="flex justify-between gap-2">

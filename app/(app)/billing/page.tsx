@@ -6,6 +6,8 @@ import { useSearchParams } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ANNUAL_FREE_MONTHS, PRICING_PLANS, annualPriceKes, formatKes, type BillingCycle } from '@/lib/pricing'
+import { useLivePricing } from '@/lib/use-live-pricing'
+import { PageHeader } from '@/components/shared/page-header'
 import { cn } from '@/lib/utils'
 
 type Pending = { planId: string; cycle: BillingCycle } | null
@@ -46,12 +48,15 @@ export default function BillingPage() {
     PRICING_PLANS.find((plan) => plan.id === planId)?.monthlyPriceKes !== null &&
     PRICING_PLANS.find((plan) => plan.id === planId)?.monthlyPriceKes !== 0
 
+  const { prices } = useLivePricing()
+
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">Billing</h1>
-        <p className="text-sm text-muted-foreground">Choose the plan that fits your team.</p>
-      </div>
+      <PageHeader
+        eyebrow="Account"
+        title="Billing"
+        description="Choose the plan that fits your team."
+      />
 
       {status === 'success' && (
         <div className="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success-foreground">
@@ -90,7 +95,8 @@ export default function BillingPage() {
 
       <div className="grid gap-4 md:grid-cols-2">
         {PRICING_PLANS.map((plan) => {
-          const monthly = plan.monthlyPriceKes
+          const live = prices[plan.id]
+          const monthly = plan.monthlyPriceKes === null ? null : (live ?? plan.monthlyPriceKes)
           const price =
             monthly === null ? 'Custom' : cycle === 'monthly' ? formatKes(monthly) : formatKes(annualPriceKes(monthly))
           const isPending = pending?.planId === plan.id
