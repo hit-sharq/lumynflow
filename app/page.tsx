@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { auth } from '@clerk/nextjs/server'
 import { FaqSection } from '@/components/marketing/faq-section'
 import { FeaturesSection } from '@/components/marketing/features-section'
 import { FinalCtaSection } from '@/components/marketing/final-cta-section'
@@ -18,7 +19,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { userId } = await auth()
+
   return (
     <div className="flex min-h-svh flex-col bg-background text-foreground">
       <a
@@ -29,7 +32,7 @@ export default function HomePage() {
       </a>
       <main id="main-content" className="flex flex-1 flex-col">
         <div className="hero-backdrop overflow-hidden text-white">
-          <SiteHeader />
+          <SiteHeader userId={userId} />
           <HeroSection />
         </div>
         <TrustSection />
