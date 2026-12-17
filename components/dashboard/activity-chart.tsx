@@ -1,11 +1,11 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts'
 import { OptionSelect, type SelectOption } from '@/components/shared/option-select'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'
-import { getAnalyticsSeries, type AnalyticsPoint, type DateRange } from '@/lib/data/analytics'
+import type { AnalyticsPoint, DateRange } from '@/lib/data/analytics'
 
 const RANGE_OPTIONS: SelectOption[] = [
   { value: '7d', label: 'Last 7 days' },
@@ -33,34 +33,77 @@ const CHART_CONFIG = Object.fromEntries(
   SERIES.map((series) => [series.key, { label: series.label, color: series.color }]),
 ) satisfies ChartConfig
 
-function getSeries(range: DateRange): AnalyticsPoint[] {
-  return getAnalyticsSeries(range)
-}
-
 export function ActivityChart() {
   const [range, setRange] = useState<DateRange>('30d')
-  const series = useMemo(() => getSeries(range), [range])
+  const [series, setSeries] = useState<AnalyticsPoint[]>([])
+  const [loading, setLoading] = useState(false)
 
-  const totals = useMemo(() => {
-    const sum = (key: SeriesKey) => series.reduce((total, point) => total + point[key], 0)
-    const executions = sum('executions')
-    const completed = sum('completed')
-    return {
-      executions,
-      completed,
-      completionRate: executions === 0 ? 0 : Math.round((completed / executions) * 100),
-      tasksCreated: sum('tasksCreated'),
-      submissions: sum('submissions'),
+  const fetchSeries = useCallback(async (r: DateRange) => {
+    setLoading(true)
+    try {
+      const res = await fetch(`/api/analytics?range=${r}`, { cache: 'no-store', credentials: 'include' })
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}))
+        throw new Error(`Failed to load analytics (${res.status}): ${body.error || res.statusText}`)
+      }
+      const data = await res.json()
+      setSeries(data)
+    } catch (error) {
+      console.error('[analytics] failed to load series', error)
+      setSeries([])
+    } finally {
+      setLoading(false)
     }
-  }, [series])
+  }, [])
+
+  useEffect(() => {
+    fetchSeries(range)
+  }, [range, fetchSeries])
+
+  const totals = series.reduce(
+    (acc, point) => ({
+      executions: acc.executions + point.executions,
+      completed: acc.completed + point.completed,
+      tasksCreated: acc.tasksCreated + point.tasksCreated,
+      submissions: acc.submissions + point.submissions,
+    }),
+    { executions: 0, completed: 0, tasksCreated: 0, submissions: 0 },
+  )
+
+  const completionRate = totals.executions === 0 ? 0 : Math.round((totals.completed / totals.executions) * 100)
+
+  if (loading && series.length === 0) {
+    return (
+      <Card elevated className="dash-enter dash-card-hover h-full" data-guide="activity">
+        <CardHeader className="flex-row items-start justify-between gap-4">
+          <div className="flex min-w-0 flex-col gap-1">
+            <CardTitle>Workflow performance</CardTitle>
+            <CardDescription>Loading analytics…</CardDescription>
+          </div>
+          <div className="w-36 shrink-0">
+            <OptionSelect
+              size="sm"
+              label="Date range"
+              options={RANGE_OPTIONS}
+              value={range}
+              onValueChange={(next) => setRange(next as DateRange)}
+            />
+          </div>
+        </CardHeader>
+        <div className="flex h-72 items-center justify-center text-muted-foreground">
+          Loading data from your workspace…
+        </div>
+      </Card>
+    )
+  }
 
   return (
-    <Card elevated className="dash-enter dash-card-hover h-full">
+    <Card elevated className="dash-enter dash-card-hover h-full" data-guide="activity">
       <CardHeader className="flex-row items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
           <CardTitle>Workflow performance</CardTitle>
           <CardDescription>
-            {totals.executions} executions · {totals.completionRate}% completed
+            {totals.executions} executions · {completionRate}% completed
           </CardDescription>
         </div>
         <div className="w-36 shrink-0">

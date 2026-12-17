@@ -126,3 +126,26 @@ export function escapeCsvValue(value: string) {
 export function toCsv(rows: string[][]) {
   return rows.map((row) => row.map(escapeCsvValue).join(',')).join('\n')
 }
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export function sparklineFromRecords<T extends { date: string }>(
+  records: T[],
+  days: number = 7,
+): number[] {
+  const now = new Date()
+  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
+  const counts = new Array(days).fill(0)
+
+  for (const record of records) {
+    const recordDate = new Date(record.date)
+    const recordDay = new Date(Date.UTC(recordDate.getUTCFullYear(), recordDate.getUTCMonth(), recordDate.getUTCDate()))
+    const diffMs = today.getTime() - recordDay.getTime()
+    const diffDays = Math.floor(diffMs / DAY_MS)
+    if (diffDays >= 0 && diffDays < days) {
+      counts[days - 1 - diffDays] += 1
+    }
+  }
+
+  return counts
+}

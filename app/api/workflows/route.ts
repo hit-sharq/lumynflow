@@ -1,46 +1,22 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
-import { withApiHandler, jsonError } from '@/lib/api-handler'
+import { withSecureHandler, jsonError } from '@/lib/api-handler'
 
-type StepItem = {
-  id: string
-  type: string
-  title: string
-  description: string
-  assigneeId?: string | null
-}
-
-type ExecutionItem = {
-  id: string
-  subject: string
-  startedAt: string
-  durationHours?: number | null
-  outcome: string
-}
-
-type WorkflowItem = {
-  id: string
-  name: string
-  description: string
-  status: string
-  ownerId: string
-  updatedAt: string
-  executions: number
-  completionRate: number
-  avgCompletionHours: number
-  steps?: StepItem[]
-  history?: ExecutionItem[]
-}
-
-export const GET = withApiHandler(async () => {
-  const workflows = await prisma.workflow.findMany({
+export const GET = withSecureHandler(async (request, { userId, isAdmin }) => {
+  const where = isAdmin ? {} : { ownerId: userId }
+  const items = await prisma.workflow.findMany({
+    where,
     include: { steps: true, history: true },
   })
-  return NextResponse.json(workflows)
+  return NextResponse.json(items)
 })
 
-export const PUT = withApiHandler(async (request: Request) => {
-  let body: { items?: WorkflowItem[] }
+export const PUT = withSecureHandler(async (request, { userId, isAdmin }) => {
+  if (!isAdmin) {
+    return jsonError('Forbidden: admin access required', 403)
+  }
+
+  let body: { items?: any[] }
   try {
     body = await request.json()
   } catch {
@@ -66,13 +42,13 @@ export const PUT = withApiHandler(async (request: Request) => {
     avgCompletionHours: w.avgCompletionHours ?? 0,
   }))
   if (workflows.length > 0) {
-    await prisma.workflow.createMany({ data: workflows as any })
+    await prisma.workflow.createMany({ data: workflows })
   }
 
-  const steps = items.flatMap((w) =>
-    (w.steps ?? []).map((s) => ({
+  const steps = items.flatMap((w: any) =>
+    (w.steps ?? []).map((s: any) => ({
       id: s.id,
-      type: s.type,
+      type: s.type as any,
       title: s.title,
       description: s.description,
       assigneeId: s.assigneeId ?? null,
@@ -83,8 +59,8 @@ export const PUT = withApiHandler(async (request: Request) => {
     await prisma.workflowStep.createMany({ data: steps as any })
   }
 
-  const executions = items.flatMap((w) =>
-    (w.history ?? []).map((h) => ({
+  const executions = items.flatMap((w: any) =>
+    (w.history ?? []).map((h: any) => ({
       id: h.id,
       subject: h.subject,
       startedAt: new Date(h.startedAt),

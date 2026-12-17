@@ -8,6 +8,7 @@ import { CURRENT_USER_ID } from '@/lib/constants'
 import { useSubmissions, useTasks, useWorkflows } from '@/lib/store'
 import { useCountUp } from './use-count-up'
 import { cn } from '@/lib/utils'
+import { sparklineFromRecords } from '@/lib/format'
 
 type Tone = 'brand' | 'success' | 'warning' | 'info'
 
@@ -139,16 +140,23 @@ export function StatCards() {
     (task) => task.assigneeId === currentUserId && task.status !== 'done',
   ).length
 
-  const totals = {
-    workflows: [12, 15, 13, 18, 21, 24, 22],
-    active: [4, 6, 5, 7, 8, 9, 10],
-    tasks: [9, 8, 10, 7, 11, 9, 8],
-    submissions: [3, 4, 3, 5, 6, 5, 7],
-  }
+  const workflowSpark = sparklineFromRecords(
+    workflows.map((w) => ({ date: w.updatedAt })),
+  )
+  const activeSpark = sparklineFromRecords(
+    workflows.filter((w) => w.status === 'active').map((w) => ({ date: w.updatedAt })),
+  )
+  const tasksSpark = sparklineFromRecords(
+    tasks.map((t) => ({ date: t.dueDate })),
+  )
+  const submissionsSpark = sparklineFromRecords(
+    submissions.map((s) => ({ date: s.submittedAt })),
+  )
 
   return (
     <section
       aria-label="Key metrics"
+      data-guide="stats"
       className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4"
     >
       <StatCard
@@ -157,7 +165,7 @@ export function StatCards() {
         hint={`${activeWorkflows} active · ${mine} on you`}
         icon={Workflow}
         tone="brand"
-        spark={totals.workflows}
+        spark={workflowSpark}
         href="/workflows"
         delay={1}
       />
@@ -167,7 +175,7 @@ export function StatCards() {
         hint="Running for your team right now"
         icon={Play}
         tone="success"
-        spark={totals.active}
+        spark={activeSpark}
         href="/workflows"
         delay={2}
       />
@@ -177,7 +185,7 @@ export function StatCards() {
         hint={`${overdueTasks} overdue · ${pendingTasks - overdueTasks} due soon`}
         icon={CircleCheck}
         tone="warning"
-        spark={totals.tasks}
+        spark={tasksSpark}
         href="/tasks"
         delay={3}
       />
@@ -187,7 +195,7 @@ export function StatCards() {
         hint={`${newSubmissions} need review`}
         icon={FileText}
         tone="info"
-        spark={totals.submissions}
+        spark={submissionsSpark}
         href="/submissions"
         delay={4}
       />

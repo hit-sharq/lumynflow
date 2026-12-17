@@ -2,6 +2,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { ThemeApplier } from '@/components/shared/theme-applier'
 import './globals.css'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Lumyn Flow | Workflow automation and operations for teams',
     description:
-      'One workspace for requests, approvals, tasks and customers. Automate your operations.',
+      'Lumyn Flow | Workflow automation and operations for teams',
     images: ['/og.svg'],
   },
   robots: { index: true, follow: true },
@@ -65,17 +66,6 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
 }
-
-// Runs before paint: resolves the stored theme (or the OS preference) and
-// applies it to <html> so there is no flash of the wrong theme.
-const THEME_APPLIER = `(() => {
-  try {
-    const stored = localStorage.getItem('lumyn-theme');
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const dark = stored === 'dark' || (stored === null && systemDark);
-    document.documentElement.classList.toggle('dark', dark);
-  } catch {}
-})();`
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -100,7 +90,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} bg-background`}
       >
         <body className="font-sans antialiased" suppressHydrationWarning>
-          <script dangerouslySetInnerHTML={{ __html: THEME_APPLIER }} />
+          <ThemeApplier />
           <TooltipProvider>{children}</TooltipProvider>
         </body>
       </html>

@@ -12,7 +12,7 @@ import { PageHeader } from '@/components/shared/page-header'
 type SlackState = { connected: boolean; hasWebhook: boolean }
 
 export default function IntegrationsPage() {
-  const { integrations, toggleIntegration } = useIntegrations()
+  const { integrations } = useIntegrations()
   const [slack, setSlack] = useState<SlackState | null>(null)
   const [webhookUrl, setWebhookUrl] = useState('')
   const [message, setMessage] = useState<string | null>(null)
@@ -118,22 +118,22 @@ export default function IntegrationsPage() {
                   <CardTitle>{integration.name}</CardTitle>
                   <p className="text-sm text-muted-foreground">{integration.description}</p>
                 </div>
-                <Badge variant={integration.connected ? 'default' : 'outline'}>
-                  {integration.connected ? 'Connected' : 'Not connected'}
-                </Badge>
+                <Badge variant="secondary">Not available yet</Badge>
               </CardHeader>
               <CardContent className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                 <span>Category: {integration.category}</span>
-                <span>{integration.available ? 'Available' : 'Unavailable'}</span>
+                <span>Coming soon</span>
                 <div className="ml-auto">
                   <Button
-                    variant={integration.connected ? 'outline' : 'default'}
+                    variant="outline"
                     size="sm"
-                    disabled={!integration.available}
-                    onClick={() => toggleIntegration(integration.id)}
+                    disabled
                   >
-                    {integration.connected ? 'Disconnect' : 'Connect'}
+                    Connect
                   </Button>
+                  <p className="text-xs text-muted-foreground mt-2">
+                    {integration.name} integration is not yet implemented.
+                  </p>
                 </div>
               </CardContent>
             </Card>

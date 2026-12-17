@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
-import { auth } from '@clerk/nextjs/server'
 import prisma from '@/lib/db/prisma'
-import { withApiHandler, jsonError } from '@/lib/api-handler'
+import { withSecureHandler, jsonError } from '@/lib/api-handler'
 import { isConfigured, initializeTransaction, appUrl } from '@/lib/paystack'
 import { PRICING_PLANS } from '@/lib/pricing'
 
@@ -11,17 +10,14 @@ const PLAN_PRICE_KES: Record<string, number | null> = Object.fromEntries(
   PRICING_PLANS.map((plan) => [plan.id, plan.monthlyPriceKes]),
 )
 
-export const GET = withApiHandler(async () => {
+export const GET = withSecureHandler(async () => {
   return jsonError('Method not allowed', 405)
 })
 
-export const POST = withApiHandler(async (request: Request) => {
+export const POST = withSecureHandler(async (request, { userId }) => {
   if (!isConfigured()) {
     return jsonError('Payments are not configured yet. Please contact support.', 503)
   }
-
-  const { userId } = await auth()
-  if (!userId) return jsonError('You must be signed in to choose a plan.', 401)
 
   const userEmail = await emailForUser(userId)
   if (!userEmail || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(userEmail)) {

@@ -6,6 +6,7 @@ import { UpgradePrompt } from '@/components/shared/upgrade-prompt'
 import { buttonVariants } from '@/components/ui/button'
 import { ActivityChart } from './activity-chart'
 import { DashboardHeader } from './dashboard-header'
+import { GuideTour } from '@/components/onboarding/guide-tour'
 import { HeroBanner } from './hero-banner'
 import { MyTasksCard } from './my-tasks-card'
 import { PlanCard } from './plan-card'
@@ -17,6 +18,7 @@ import { StatCards } from './stat-cards'
 export function DashboardView() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <GuideTour />
       <div className="flex flex-col gap-6">
         <DashboardHeader />
         <HeroBanner />

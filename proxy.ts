@@ -14,9 +14,23 @@ const isProtectedRoute = createRouteMatcher([
   '/billing(.*)',
   '/ai-assistant(.*)',
   '/help(.*)',
+  '/api/members(.*)',
+  '/api/workflows(.*)',
+  '/api/tasks(.*)',
+  '/api/forms(.*)',
+  '/api/submissions(.*)',
+  '/api/customers(.*)',
+  '/api/workspaces(.*)',
+  '/api/activity(.*)',
+  '/api/notifications(.*)',
+  '/api/integrations(.*)',
+  '/api/admin(.*)',
+  '/api/analytics(.*)',
+  '/api/billing(.*)',
+  '/api/members/invite(.*)',
 ])
 
-const handler = clerkMiddleware(
+export default clerkMiddleware(
   async (auth, req) => {
     if (isProtectedRoute(req)) {
       await auth.protect()
@@ -24,9 +38,6 @@ const handler = clerkMiddleware(
   },
   { signInUrl: '/sign-in', signUpUrl: '/sign-up' },
 )
-
-export const proxy = handler
-export default handler
 
 export const config = {
   matcher: [

@@ -1,13 +1,19 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
-import { withApiHandler, jsonError } from '@/lib/api-handler'
+import { withSecureHandler, jsonError } from '@/lib/api-handler'
 
-export const GET = withApiHandler(async () => {
-  const items = await prisma.notification.findMany()
+export const GET = withSecureHandler(async () => {
+  const items = await prisma.notification.findMany({
+    orderBy: { id: 'desc' },
+  })
   return NextResponse.json(items)
 })
 
-export const PUT = withApiHandler(async (request: Request) => {
+export const PUT = withSecureHandler(async (request, { userId, isAdmin }) => {
+  if (!isAdmin) {
+    return jsonError('Forbidden: admin access required', 403)
+  }
+
   let items: any[]
   try {
     const body = await request.json()

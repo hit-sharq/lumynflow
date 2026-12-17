@@ -1,26 +1,14 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
-import { withApiHandler, jsonError } from '@/lib/api-handler'
-import { auth } from '@clerk/nextjs/server'
-import { isAdminUserId } from '@/lib/admin-ids'
+import { withSecureHandler, jsonError, requireAdmin } from '@/lib/api-handler'
 import { PRICING_PLANS } from '@/lib/pricing'
 
-async function requireAdmin() {
-  const { userId } = await auth()
-  if (!userId) {
-    if (process.env.NODE_ENV !== 'production') return null
-    return jsonError('Unauthorized', 401)
-  }
-  if (!isAdminUserId(userId)) {
-    return jsonError('Forbidden — not an admin', 403)
-  }
-  return null
-}
+export const GET = withSecureHandler(async (request, { userId, isAdmin }) => {
+  const denied = requireAdmin({ userId, isAdmin })
+  if (denied) return denied
 
-export const GET = withApiHandler(async () => {
   const rows = await prisma.planPrice.findMany()
   const byId = Object.fromEntries(rows.map((r) => [r.id, r.monthlyPriceKes]))
-  // Always return the full plan shape, with DB price overriding the default.
   return NextResponse.json(
     PRICING_PLANS.map((plan) => ({
       id: plan.id,
@@ -30,8 +18,8 @@ export const GET = withApiHandler(async () => {
   )
 })
 
-export const PUT = withApiHandler(async (request: Request) => {
-  const denied = await requireAdmin()
+export const PUT = withSecureHandler(async (request, { userId, isAdmin }) => {
+  const denied = requireAdmin({ userId, isAdmin })
   if (denied) return denied
 
   let body: { prices?: { id: string; monthlyPriceKes: number }[] }
@@ -49,7 +37,7 @@ export const PUT = withApiHandler(async (request: Request) => {
   for (const entry of prices) {
     const plan = PRICING_PLANS.find((p) => p.id === entry.id)
     if (!plan) return jsonError(`Unknown plan id: ${entry.id}`, 400)
-    if (plan.monthlyPriceKes === null) continue // Enterprise is contact-sales
+    if (plan.monthlyPriceKes === null) continue
     if (!Number.isInteger(entry.monthlyPriceKes) || entry.monthlyPriceKes < 0) {
       return jsonError(`Invalid price for ${entry.id}`, 400)
     }

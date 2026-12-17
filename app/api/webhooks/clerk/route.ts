@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { Webhook } from 'svix'
 import type { WebhookEvent } from '@clerk/nextjs/server'
-import { execFileSync } from 'child_process'
+import { provisionUser } from '@/lib/provision-user'
 
 /**
  * Clerk webhook handler. On `user.created` it provisions a clean tenant for
@@ -36,11 +36,7 @@ export async function POST(request: Request) {
       ?? email_addresses[0]?.email_address
     if (email) {
       const fullName = [first_name, last_name].filter(Boolean).join(' ') || undefined
-      // Delegate to the provisioning script so webhook and manual runs share logic.
-      execFileSync('npx', ['tsx', 'scripts/provision-user.ts', id, email, fullName ?? ''].filter(Boolean), {
-        cwd: process.cwd(),
-        stdio: 'pipe',
-      })
+      await provisionUser({ clerkUserId: id, email, fullName })
     }
   }
 

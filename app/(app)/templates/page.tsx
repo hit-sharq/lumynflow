@@ -11,6 +11,7 @@ import { generateWorkflowDraft, EXAMPLE_PROMPTS } from '@/lib/workflow-generator
 import { useWorkflows } from '@/lib/store'
 import { PageHeader } from '@/components/shared/page-header'
 import type { WorkflowDraft } from '@/lib/workflow-generator'
+import { WORKFLOW_TEMPLATES } from '@/lib/data/templates'
 
 export default function AiAssistantPage() {
   const router = useRouter()
@@ -101,6 +102,50 @@ export default function AiAssistantPage() {
           </CardContent>
         </Card>
       )}
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Template gallery</CardTitle>
+          <CardDescription>Start from a pre-built workflow and edit every step.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {WORKFLOW_TEMPLATES.map((template) => (
+            <Card key={template.id} elevated className="flex flex-col h-full">
+              <CardContent className="flex-1 flex flex-col gap-3">
+                <div className="flex items-start gap-2">
+                  <Badge variant="secondary">{template.steps.length} steps</Badge>
+                </div>
+                <CardTitle className="text-base">{template.name}</CardTitle>
+                <CardDescription className="text-xs text-muted-foreground line-clamp-2">
+                  {template.description}
+                </CardDescription>
+                <div className="flex flex-wrap gap-1 mt-auto">
+                  {template.steps.map((step, stepIndex) => (
+                    <span key={stepIndex} className="px-2 py-0.5 rounded text-xs text-muted-foreground bg-muted">
+                      {step.type}
+                    </span>
+                  ))}
+                </div>
+              </CardContent>
+              <CardContent className="pt-0">
+                <Button
+                  onClick={() => {
+                    const workflow = createWorkflow({
+                      name: template.name,
+                      description: template.description,
+                      steps: template.steps,
+                    })
+                    router.push(`/workflows/${workflow.id}`)
+                  }}
+                  className="w-full"
+                >
+                  Use template
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </CardContent>
+      </Card>
     </div>
   )
 }

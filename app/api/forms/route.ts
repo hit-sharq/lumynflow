@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
-import { withApiHandler, jsonError } from '@/lib/api-handler'
+import { withSecureHandler, jsonError } from '@/lib/api-handler'
 
 type FieldItem = {
   id: string
@@ -20,10 +20,11 @@ type FormItem = {
   fields?: FieldItem[]
 }
 
-export const GET = withApiHandler(async (request: Request) => {
+export const GET = withSecureHandler(async (request, { userId, isAdmin }) => {
   const url = new URL(request.url)
   const slug = url.searchParams.get('slug')
 
+  // Public form lookup by slug (used by form submissions) — no auth required for this path
   if (slug) {
     const form = await prisma.form.findFirst({
       where: { slug, status: 'open' },
@@ -33,13 +34,18 @@ export const GET = withApiHandler(async (request: Request) => {
     return NextResponse.json(form)
   }
 
+  // All other form access requires auth (already enforced by withSecureHandler)
   const forms = await prisma.form.findMany({
     include: { fields: true },
   })
   return NextResponse.json(forms)
 })
 
-export const PUT = withApiHandler(async (request: Request) => {
+export const PUT = withSecureHandler(async (request, { userId, isAdmin }) => {
+  if (!isAdmin) {
+    return jsonError('Forbidden: admin access required', 403)
+  }
+
   let body: { items?: FormItem[] }
   try {
     body = await request.json()
@@ -62,14 +68,14 @@ export const PUT = withApiHandler(async (request: Request) => {
     createdAt: new Date(f.createdAt),
   }))
   if (forms.length > 0) {
-    await prisma.form.createMany({ data: forms as any })
+    await prisma.form.createMany({ data: forms })
   }
 
-  const fields = items.flatMap((f) =>
-    (f.fields ?? []).map((fl) => ({
+  const fields = items.flatMap((f: any) =>
+    (f.fields ?? []).map((fl: any) => ({
       id: fl.id,
       label: fl.label,
-      type: fl.type,
+      type: fl.type as any,
       required: fl.required,
       options: fl.options ?? [],
       formId: f.id,

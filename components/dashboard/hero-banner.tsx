@@ -30,6 +30,7 @@ export function HeroBanner() {
   return (
     <section
       aria-labelledby="hero-title"
+      data-guide="hero"
       className="relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-3xl bg-linear-to-br from-brand to-sidebar text-brand-foreground shadow-lg shadow-brand/10 lg:flex-row"
     >
       <div aria-hidden className="dash-grid absolute inset-0 animate-[dash-fade-in_0.8s_ease-out] opacity-60" />

@@ -1,13 +1,19 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
-import { withApiHandler, jsonError } from '@/lib/api-handler'
+import { withSecureHandler, jsonError, requireAdmin } from '@/lib/api-handler'
 
-export const GET = withApiHandler(async () => {
+export const GET = withSecureHandler(async (request, { userId, isAdmin }) => {
+  const denied = requireAdmin({ userId, isAdmin })
+  if (denied) return denied
+
   const items = await prisma.workspace.findMany()
   return NextResponse.json(items)
 })
 
-export const PUT = withApiHandler(async (request: Request) => {
+export const PUT = withSecureHandler(async (request, { userId, isAdmin }) => {
+  const denied = requireAdmin({ userId, isAdmin } as any)
+  if (denied) return denied
+
   let items: any[]
   try {
     const body = await request.json()

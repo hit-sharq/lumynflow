@@ -85,7 +85,7 @@ function useCollection<T>(key: string, entity: string) {
     [data, entity, mutate],
   )
 
-  return { items: data ?? [], update }
+  return { items: data ?? [], update, mutate }
 }
 
 export function useWorkspaces() {
@@ -247,22 +247,22 @@ export function useTasks() {
 }
 
 export function useMembers() {
-  const { items: members, update } = useCollection<Member>(KEYS.members, 'members')
+  const { items: members, update, mutate } = useCollection<Member>(KEYS.members, 'members')
 
   const inviteMember = useCallback(
-    (email: string, role: Role) => {
-      const localPart = email.split('@')[0] ?? email
-      const name = localPart
-        .split(/[._-]/)
-        .filter(Boolean)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(' ')
-      update((list) => [
-        ...list,
-        { id: createId('m'), name: name || email, email, title: 'Invited member', role, status: 'invited' },
-      ])
+    async (email: string, role: Role) => {
+      const res = await fetch('/api/members/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, role }),
+      })
+      if (!res.ok) {
+        const message = await res.text().catch(() => '')
+        throw new Error(`Failed to invite member${message ? `: ${message.slice(0, 200)}` : ''}`)
+      }
+      await mutate(undefined, { revalidate: true })
     },
-    [update],
+    [mutate],
   )
 
   const updateMemberRole = useCallback(

@@ -23,7 +23,7 @@ const ACTION_BASE_CLASSES =
 
 export function QuickActionsCard() {
   return (
-    <Card elevated className="dash-enter dash-card-hover">
+    <Card elevated className="dash-enter dash-card-hover" data-guide="actions">
       <CardHeader>
         <CardTitle>Quick actions</CardTitle>
       </CardHeader>

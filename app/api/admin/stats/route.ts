@@ -1,28 +1,9 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
-import { withApiHandler, jsonError } from '@/lib/api-handler'
-import { auth } from '@clerk/nextjs/server'
-import { isAdminUserId } from '@/lib/admin-ids'
+import { withSecureHandler, jsonError, requireAdmin } from '@/lib/api-handler'
 
-/**
- * Admin metrics. Access is granted only to Clerk user ids listed in the
- * ADMIN_USER_IDS env allowlist. Everyone else — including workspace owners —
- * gets 403. Dev-without-auth passes so the UI can be built.
- */
-async function requireAdmin() {
-  const { userId } = await auth()
-  if (!userId) {
-    if (process.env.NODE_ENV !== 'production') return null // dev bypass
-    return jsonError('Unauthorized', 401)
-  }
-  if (!isAdminUserId(userId)) {
-    return jsonError('Forbidden — not an admin', 403)
-  }
-  return null
-}
-
-export const GET = withApiHandler(async () => {
-  const denied = await requireAdmin()
+export const GET = withSecureHandler(async (request, { userId, isAdmin }) => {
+  const denied = requireAdmin({ userId, isAdmin })
   if (denied) return denied
 
   const [

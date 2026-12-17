@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
-import { withApiHandler, jsonError } from '@/lib/api-handler'
+import { withSecureHandler, jsonError } from '@/lib/api-handler'
 
 type CommentItem = {
   id: string
@@ -28,14 +28,20 @@ type TaskItem = {
   activity?: ActivityItem[]
 }
 
-export const GET = withApiHandler(async () => {
+export const GET = withSecureHandler(async (request, { userId, isAdmin }) => {
+  const where = isAdmin ? {} : { assigneeId: userId }
   const tasks = await prisma.task.findMany({
+    where,
     include: { comments: true, activity: true },
   })
   return NextResponse.json(tasks)
 })
 
-export const PUT = withApiHandler(async (request: Request) => {
+export const PUT = withSecureHandler(async (request, { userId, isAdmin }) => {
+  if (!isAdmin) {
+    return jsonError('Forbidden: admin access required', 403)
+  }
+
   let body: { items?: TaskItem[] }
   try {
     body = await request.json()
@@ -50,13 +56,13 @@ export const PUT = withApiHandler(async (request: Request) => {
   await prisma.taskComment.deleteMany()
   await prisma.task.deleteMany()
 
-  const tasks = items.map((t) => ({
+  const tasks = items.map((t: any) => ({
     id: t.id,
     title: t.title,
     description: t.description,
     assigneeId: t.assigneeId,
-    priority: t.priority,
-    status: t.status,
+    priority: t.priority as any,
+    status: t.status as any,
     dueDate: new Date(t.dueDate),
     workflowId: t.workflowId ?? null,
   }))
@@ -74,7 +80,7 @@ export const PUT = withApiHandler(async (request: Request) => {
     })),
   )
   if (comments.length > 0) {
-    await prisma.taskComment.createMany({ data: comments as any })
+    await prisma.taskComment.createMany({ data: comments })
   }
 
   const activities = items.flatMap((t) =>
@@ -86,7 +92,7 @@ export const PUT = withApiHandler(async (request: Request) => {
     })),
   )
   if (activities.length > 0) {
-    await prisma.taskActivity.createMany({ data: activities as any })
+    await prisma.taskActivity.createMany({ data: activities })
   }
 
   return NextResponse.json({ ok: true })
