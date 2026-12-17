@@ -1,12 +1,23 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db/prisma'
-import { withSecureHandler, jsonError } from '@/lib/api-handler'
+import { withSecureHandler, jsonError, requireAdmin } from '@/lib/api-handler'
 import { sendEmail, inviteEmail } from '@/lib/email'
 import { createId } from '@/lib/format'
 
 export const POST = withSecureHandler(async (request, { userId, isAdmin }) => {
-  if (!isAdmin) {
-    return jsonError('Forbidden: admin access required', 403)
+  // Allow global admins OR workspace owners/admins to invite
+  let canInvite = isAdmin
+  if (!canInvite) {
+    // Check if user is owner/admin of any workspace
+    const membership = await prisma.workspaceMember.findFirst({
+      where: { userId, role: { in: ['owner', 'admin'] } },
+      select: { workspaceId: true },
+    })
+    canInvite = !!membership
+  }
+
+  if (!canInvite) {
+    return jsonError('Forbidden: workspace admin access required', 403)
   }
 
   let body: { email: string; role: string; workspaceName?: string; inviterName?: string }
