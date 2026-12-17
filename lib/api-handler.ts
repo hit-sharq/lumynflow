@@ -12,11 +12,19 @@ export function jsonError(message: string, status = 500) {
   return NextResponse.json({ error: message }, { status })
 }
 
-export function withSecureHandler<T extends (request: Request, ctx: SecureContext) => Promise<NextResponse>>(
+export function withSecureHandler<
+  T extends (
+    request: Request,
+    ctx: SecureContext,
+    params: Record<string, string>,
+  ) => Promise<NextResponse>,
+>(
   handler: T,
-): (request: Request) => Promise<NextResponse> {
-  return (async (request: Request): Promise<NextResponse> => {
+): (request: Request, context: { params: Promise<Record<string, string>> }) => Promise<NextResponse> {
+  return (async (request: Request, context: { params: Promise<Record<string, string>> }): Promise<NextResponse> => {
     try {
+      const params = await context.params
+
       // Rate limiting based on IP + route
       const key = getRateLimitKey(request)
       const limit = rateLimit(key, { maxRequests: 100, windowMs: 60 * 1000 }) // 100 req/min
@@ -35,7 +43,7 @@ export function withSecureHandler<T extends (request: Request, ctx: SecureContex
 
       const isAdmin = getAdminUserIds().includes(userId)
 
-      return await handler(request, { userId, isAdmin })
+      return await handler(request, { userId, isAdmin }, params)
     } catch (error) {
       let pathname = 'unknown'
       try {
@@ -44,7 +52,7 @@ export function withSecureHandler<T extends (request: Request, ctx: SecureContex
       console.error('[api]', request.method, pathname, error)
       return jsonError('Something went wrong on our end. Please try again.', 500)
     }
-  }) as (request: Request) => Promise<NextResponse>
+  }) as (request: Request, context: { params: Promise<Record<string, string>> }) => Promise<NextResponse>
 }
 
 export function requireAdmin(ctx: SecureContext): NextResponse | null {

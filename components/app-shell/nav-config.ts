@@ -9,6 +9,7 @@ import {
   LifeBuoy,
   ListChecks,
   Plug,
+  Rss,
   Settings,
   UsersRound,
   Workflow,
@@ -50,6 +51,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: '/analytics', label: 'Analytics', icon: BarChart3 },
       { href: '/integrations', label: 'Integrations', icon: Plug },
       { href: '/templates', label: 'Templates', icon: Workflow, badge: 'new' },
+      { href: '/blog', label: 'Blog', icon: Rss },
     ],
   },
   {

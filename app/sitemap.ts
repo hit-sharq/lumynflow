@@ -30,5 +30,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Database not ready yet (e.g., first deploy) — skip dynamic routes
   }
 
-  return [...staticRoutes, ...formRoutes]
+  // Published blog posts
+  let blogRoutes: MetadataRoute.Sitemap = []
+  try {
+    const posts = await prisma.post.findMany({
+      where: { published: true },
+      select: { slug: true, updatedAt: true },
+    })
+    blogRoutes = posts.map((post) => ({
+      url: `${BASE_URL}/blog/${post.slug}`,
+      priority: 0.7,
+      changeFrequency: 'monthly' as const,
+      lastModified: post.updatedAt ? new Date(post.updatedAt) : new Date(),
+    }))
+  } catch {
+    // Database not ready yet
+  }
+
+  // Blog listing page
+  const blogListing: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/blog`, priority: 0.8, changeFrequency: 'weekly', lastModified: new Date() },
+  ]
+
+  return [...staticRoutes, ...formRoutes, ...blogListing, ...blogRoutes]
 }
